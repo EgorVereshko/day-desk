@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import Database from "better-sqlite3";
 import express from "express";
 import { registerHabitRoutes } from "./routes/habits.js";
+import { registerNewsRoutes } from "./routes/news.js";
 import type { Profile, ProfileRow } from "./types/profile.js";
 import {
   parseStoredInterests,
@@ -113,6 +114,7 @@ app.put("/api/profile", (request, response) => {
 });
 
 registerHabitRoutes(app, database);
+registerNewsRoutes(app);
 
 app.listen(port, "127.0.0.1", () => {
   console.log(`API listening on http://127.0.0.1:${port}`);
