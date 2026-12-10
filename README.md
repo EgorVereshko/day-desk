@@ -73,7 +73,7 @@ npm run dev
 |---|---|
 | `GET /api/health`, `GET/PUT /api/profile` | Проверка backend и профиль |
 | `GET/POST /api/habits`, `PUT/DELETE /api/habits/:id` | Список и CRUD привычек |
-| `GET /api/habits/completions`, `POST/DELETE /api/habits/:id/completions`, `GET /api/habits/:id/history` | Выполнение привычек и история |
+| `GET /api/habits/completions`, `POST /api/habits/:id/completions`, `DELETE /api/habits/:id/completions/:date`, `GET /api/habits/:id/history` | Выполнение привычек и история |
 | `GET /api/horoscope?date=YYYY-MM-DD`, `GET /api/daily-affirmation?date=YYYY-MM-DD` | Контент для выбранной даты |
 | `GET /api/news`, `GET /api/news/sources`, `POST /api/news/refresh` | Лента и RSS-источники |
 | `GET /api/news/feedback`, `GET /api/news/preferences`, `POST /api/news/:id/feedback`, `POST /api/news/reset-personalization` | Оценки и персонализация новостей |
