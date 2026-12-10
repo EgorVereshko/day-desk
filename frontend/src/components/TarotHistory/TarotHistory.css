@@ -1,0 +1,95 @@
+.tarot-history {
+  margin-top: 17px;
+  padding-top: 13px;
+  border-top: 1px solid rgb(255 255 255 / 12%);
+}
+
+.tarot-history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tarot-history-heading h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: #f1e7db;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.tarot-history-heading button,
+.tarot-history-more,
+.tarot-history-error button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 7px;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 6%);
+  color: rgb(244 237 241 / 82%);
+  cursor: pointer;
+  font: inherit;
+  font-size: 8px;
+}
+
+.tarot-history-heading button:disabled,
+.tarot-history-more:disabled {
+  cursor: wait;
+  opacity: .6;
+}
+
+.tarot-history-list {
+  display: grid;
+  gap: 1px;
+  margin: 9px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tarot-history-list li {
+  display: grid;
+  grid-template-columns: 17px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 0;
+  border-top: 1px solid rgb(255 255 255 / 7%);
+}
+
+.tarot-history-symbol {
+  color: #e6d3ad;
+  font-size: 12px;
+  text-align: center;
+}
+
+.tarot-history-name {
+  overflow: hidden;
+  color: rgb(244 237 241 / 87%);
+  font-size: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tarot-history-list time {
+  color: rgb(244 237 241 / 56%);
+  font-size: 7px;
+  white-space: nowrap;
+}
+
+.tarot-history-state,
+.tarot-history-error p {
+  margin: 9px 0 0;
+  color: rgb(244 237 241 / 67%);
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.tarot-history-more {
+  width: 100%;
+  margin-top: 8px;
+}

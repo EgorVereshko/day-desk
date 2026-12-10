@@ -5,7 +5,11 @@ import Database from "better-sqlite3";
 import express from "express";
 import { registerHabitRoutes } from "./routes/habits.js";
 import { registerDailyContentRoutes } from "./routes/dailyContent.js";
+import { registerDiceRoutes } from "./routes/dice.js";
 import { registerNewsRoutes } from "./routes/news.js";
+import { registerTarotRoutes } from "./routes/tarot.js";
+import { ensureEntertainmentSchema } from "./db/entertainmentSchema.js";
+import { createEntertainmentService } from "./services/entertainmentService.js";
 import { ensureNewsFeedbackSchema } from "./db/newsFeedbackSchema.js";
 import type { Profile, ProfileRow } from "./types/profile.js";
 import {
@@ -58,6 +62,7 @@ database.exec(`
   ON habit_completions (completion_date)
 `);
 ensureNewsFeedbackSchema(database);
+ensureEntertainmentSchema(database);
 database.prepare("SELECT 1").get();
 
 const app = express();
@@ -118,6 +123,9 @@ app.put("/api/profile", (request, response) => {
 
 registerHabitRoutes(app, database);
 registerDailyContentRoutes(app, database);
+const entertainmentService = createEntertainmentService(database);
+registerTarotRoutes(app, entertainmentService);
+registerDiceRoutes(app, entertainmentService);
 registerNewsRoutes(app, database);
 
 app.listen(port, "127.0.0.1", () => {

@@ -1,0 +1,116 @@
+.dice-tool-card {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: 17px 18px 15px;
+  border-color: transparent;
+  background: linear-gradient(145deg, #e9f0e9, #e2ebe4);
+  color: #58715d;
+  box-shadow: 0 5px 16px rgb(48 43 57 / 4%);
+}
+
+.dice-tool-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.dice-tool-icon {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgb(94 125 99 / 14%);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 38%);
+  color: #64806a;
+}
+
+.dice-tool-heading .section-kicker {
+  margin: 0 0 3px;
+  color: #718675;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.dice-tool-heading h2 {
+  margin: 0;
+  color: #4d6753;
+  font-family: Manrope, "Segoe UI", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.dice-tool-intro {
+  margin: 12px 0 0;
+  color: #758174;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.dice-tool-action {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 14px;
+  padding-bottom: 18px;
+}
+
+.dice-roll-button {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid rgb(94 125 99 / 18%);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 68%);
+  color: #526e58;
+  cursor: pointer;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 700;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.dice-roll-button:hover:not(:disabled) {
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.dice-roll-button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+.dice-action-error {
+  margin: 8px 0 0;
+  color: #9c5149;
+  font-size: 9px;
+}
+
+.dice-spinning {
+  animation: dice-spin .9s linear infinite;
+}
+
+@keyframes dice-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 560px) {
+  .dice-tool-card {
+    padding: 15px;
+  }
+
+  .dice-tool-action {
+    gap: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dice-spinning {
+    animation-duration: 2s;
+  }
+}

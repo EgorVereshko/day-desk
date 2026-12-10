@@ -1,0 +1,114 @@
+.tarot-tool-card {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: 17px 18px 15px;
+  border-color: transparent;
+  background:
+    radial-gradient(ellipse at 92% 10%, rgb(173 145 196 / 25%), transparent 40%),
+    linear-gradient(145deg, #484257, #333542);
+  color: #f4edf1;
+  box-shadow: 0 5px 16px rgb(48 43 57 / 7%);
+}
+
+.tarot-tool-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.tarot-tool-icon {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 8%);
+  color: #ead9b9;
+}
+
+.tarot-tool-heading .section-kicker {
+  margin: 0 0 3px;
+  color: rgb(244 237 241 / 72%);
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.tarot-tool-heading h2 {
+  margin: 0;
+  color: #fffaf2;
+  font-family: Manrope, "Segoe UI", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tarot-tool-intro {
+  margin: 12px 0 0;
+  color: rgb(244 237 241 / 75%);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.tarot-draw-button {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border: 1px solid rgb(234 217 185 / 34%);
+  border-radius: 10px;
+  background: #e8d7b6;
+  color: #393546;
+  cursor: pointer;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 700;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.tarot-draw-button:hover:not(:disabled) {
+  background: #f1e5ce;
+  transform: translateY(-1px);
+}
+
+.tarot-draw-button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+.tarot-action-error {
+  margin: 10px 0 0;
+  color: #ffd5ce;
+  font-size: 9px;
+}
+
+.tarot-tool-disclaimer {
+  margin: 12px 0 0;
+  color: rgb(244 237 241 / 61%);
+  font-size: 8px;
+  line-height: 1.55;
+}
+
+.tarot-spinning {
+  animation: tarot-spin .9s linear infinite;
+}
+
+@keyframes tarot-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 560px) {
+  .tarot-tool-card {
+    padding: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarot-spinning {
+    animation-duration: 2s;
+  }
+}

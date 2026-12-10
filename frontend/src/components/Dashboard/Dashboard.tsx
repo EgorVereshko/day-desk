@@ -1,11 +1,12 @@
 import "./Dashboard.css";
 import { CalendarCard } from "../CalendarCard/CalendarCard";
 import { DailyAffirmationCard } from "../DailyAffirmationCard/DailyAffirmationCard";
-import { EntertainmentCard } from "../EntertainmentCard/EntertainmentCard";
+import { DiceCard } from "../DiceCard/DiceCard";
 import { HabitsCard } from "../HabitsCard/HabitsCard";
 import { HoroscopeCard } from "../HoroscopeCard/HoroscopeCard";
 import { NewsCard } from "../NewsCard/NewsCard";
 import { ProfileCard } from "../ProfileCard/ProfileCard";
+import { TarotCard } from "../TarotCard/TarotCard";
 import type { Profile } from "../../types/profile";
 import { formatWelcomeDate } from "../../utils/calendar";
 
@@ -59,8 +60,8 @@ export function Dashboard({
               onEditProfile={onEditProfile}
             />
             <DailyAffirmationCard selectedDate={selectedDate} />
-            <EntertainmentCard kind="tarot" />
-            <EntertainmentCard kind="dice" />
+            <TarotCard />
+            <DiceCard />
           </div>
         </section>
       </div>

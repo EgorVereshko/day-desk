@@ -1,0 +1,93 @@
+.dice-history {
+  margin-top: 17px;
+  padding-top: 13px;
+  border-top: 1px solid rgb(94 125 99 / 13%);
+}
+
+.dice-history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dice-history-heading h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: #536d59;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.dice-history-heading button,
+.dice-history-more,
+.dice-history-error button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 7px;
+  border: 1px solid rgb(94 125 99 / 17%);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 45%);
+  color: #5b735f;
+  cursor: pointer;
+  font: inherit;
+  font-size: 8px;
+}
+
+.dice-history-heading button:disabled,
+.dice-history-more:disabled {
+  cursor: wait;
+  opacity: .6;
+}
+
+.dice-history-list {
+  display: grid;
+  gap: 1px;
+  margin: 9px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dice-history-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-top: 1px solid rgb(94 125 99 / 8%);
+}
+
+.dice-history-value {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border: 1px solid rgb(94 125 99 / 13%);
+  border-radius: 7px;
+  background: rgb(255 255 255 / 48%);
+  color: #52705a;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.dice-history-list time {
+  color: #8b9488;
+  font-size: 7px;
+  white-space: nowrap;
+}
+
+.dice-history-state,
+.dice-history-error p {
+  margin: 9px 0 0;
+  color: #758174;
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.dice-history-more {
+  width: 100%;
+  margin-top: 8px;
+}
