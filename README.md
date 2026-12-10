@@ -1,27 +1,44 @@
 # DayDesk
 
-DayDesk — персональное пространство с профилем, календарём, привычками, русскоязычными новостями, персональными рекомендациями, гороскопом, ежедневной установкой, Таро, кубиком и погодой.
+DayDesk — персональный портал с календарём, привычками и новостями. Данные профиля,
+привычек, оценок публикаций, истории развлечений и выбранного города хранятся в SQLite.
+
+## Возможности
+
+- Профиль с датой рождения, возрастом, знаком зодиака и интересами.
+- Календарь с общей выбранной датой и список привычек с выполнением и историей.
+- Русскоязычные новости из RSS, обновление ленты и рекомендации по интересам и оценкам.
+- Гороскоп для знака профиля и ежедневная установка для выбранной даты. Гороскоп —
+  развлекательный контент, а не достоверный прогноз.
+- Виртуальная колода Таро из 78 карт и шестигранный кубик: результаты и история
+  сохраняются в SQLite, историю каждого инструмента можно очистить отдельно.
+- Поиск города и текущая погода Open-Meteo. Город сохраняется, прогноз обновляется
+  автоматически каждые 15 минут; ключ API не нужен.
 
 ## Технологии
 
 - Frontend: React, TypeScript, Vite, CSS, Lucide React.
-- Backend: Node.js, Express, TypeScript.
-- Хранение: SQLite (`better-sqlite3`).
-- Проверки: Vitest, ESLint.
-- Погода и поиск городов: бесплатный Open-Meteo API; ключи не нужны.
+- Backend: Node.js, Express, TypeScript, Zod.
+- Хранение: SQLite через `better-sqlite3`.
+- Проверки: Vitest и ESLint.
+- Новости: RSS-источники; состояние доступности источников и кэширование обрабатываются
+  backend.
 
 ## Требования
 
 - Node.js 22.9 или новее.
 - npm 10 или новее.
 
-## Установка и настройка
+## Установка и окружение
+
+В корне проекта выполните:
 
 ```sh
 npm ci
 ```
 
-Скопируй `.env.example` в `.env`, если нужно изменить порт, адрес привязки или путь к SQLite. В примере нет секретов. Значения по умолчанию:
+Файл `.env` необязателен. Чтобы изменить настройки, скопируйте `.env.example` в `.env`
+(в PowerShell: `Copy-Item .env.example .env`) и задайте нужные значения:
 
 ```dotenv
 PORT=3000
@@ -29,7 +46,13 @@ HOST=127.0.0.1
 DATABASE_PATH=./data/app.sqlite
 ```
 
-Относительный `DATABASE_PATH` задаётся относительно папки `backend`. Таблицы создаются при запуске, файл базы данных автоматически появляется в `backend/data/` и исключён из Git. Не указывай публичный `HOST` без firewall и защищённого reverse proxy: в приложении нет пользовательской аутентификации.
+Относительный `DATABASE_PATH` разрешается относительно папки `backend`. При первом
+запуске backend создаёт каталог, SQLite-файл и необходимые таблицы. Файлы базы данных
+исключены из Git.
+
+Приложение рассчитано на одного локального пользователя и не содержит аутентификации.
+По умолчанию backend доступен только на `127.0.0.1`. Не публикуйте его напрямую в
+интернет; для доступа извне потребуются firewall и защищённый reverse proxy.
 
 ## Разработка
 
@@ -37,9 +60,30 @@ DATABASE_PATH=./data/app.sqlite
 npm run dev
 ```
 
-Запускаются Vite на `http://127.0.0.1:5173` и Express на `http://127.0.0.1:3000`. Vite проксирует `/api` на backend. API работает same-origin в production; отдельный CORS-доступ не включён.
+Команда запускает Express на `http://127.0.0.1:3000` и Vite на
+`http://127.0.0.1:5173`. Vite проксирует запросы `/api` на backend. Если порт Vite
+занят, он выберет следующий свободный порт.
 
-## Проверки
+## API
+
+Все API-маршруты используют префикс `/api`; в production frontend и API работают
+с одного origin.
+
+| API | Назначение |
+|---|---|
+| `GET /api/health`, `GET/PUT /api/profile` | Проверка backend и профиль |
+| `GET/POST /api/habits`, `PUT/DELETE /api/habits/:id` | Список и CRUD привычек |
+| `GET /api/habits/completions`, `POST/DELETE /api/habits/:id/completions`, `GET /api/habits/:id/history` | Выполнение привычек и история |
+| `GET /api/horoscope?date=YYYY-MM-DD`, `GET /api/daily-affirmation?date=YYYY-MM-DD` | Контент для выбранной даты |
+| `GET /api/news`, `GET /api/news/sources`, `POST /api/news/refresh` | Лента и RSS-источники |
+| `GET /api/news/feedback`, `GET /api/news/preferences`, `POST /api/news/:id/feedback`, `POST /api/news/reset-personalization` | Оценки и персонализация новостей |
+| `POST /api/tarot/draw`, `GET/DELETE /api/tarot/history` | Вытягивание карты и история |
+| `POST /api/dice/roll`, `GET/DELETE /api/dice/history` | Бросок кубика и история |
+| `GET /api/weather/cities`, `GET/PUT /api/weather/settings`, `GET /api/weather`, `POST /api/weather/refresh` | Поиск города, настройки и прогноз |
+
+Формы и API проверяют входные данные; API также ограничивает частоту запросов.
+
+## Проверки и сборка
 
 ```sh
 npm run typecheck
@@ -48,35 +92,40 @@ npm test
 npm run build
 ```
 
-ESLint проверяет исходники и тесты frontend/backend. Vitest запускает unit- и интеграционные тесты обоих workspaces.
+`npm run typecheck` проверяет типы обоих workspaces. `npm run lint` проверяет frontend,
+backend и backend-тесты. `npm test` запускает Vitest для frontend и backend.
+`npm run build` собирает frontend и компилирует backend.
 
 ## Production
 
+После установки зависимостей выполните:
+
 ```sh
-npm ci
 npm run build
 npm start
 ```
 
-Production-команда запускает Express, который обслуживает собранный `frontend/dist` и API на `http://127.0.0.1:3000`. Для доступа с других устройств можно задать `HOST` через `.env`; наружу приложение следует публиковать только за защищённым reverse proxy и firewall. `npm start` предполагает, что production-сборка уже создана.
+Express обслуживает API и собранный `frontend/dist` на
+`http://127.0.0.1:3000`. Production-запуск предполагает предварительно созданную
+сборку. Порт, адрес привязки и путь к SQLite можно настроить через `.env`.
 
-## Структура
+## Структура проекта
 
 ```text
 frontend/
-  src/components/   React-компоненты: каждый в своей папке с TSX и CSS
+  src/components/   React-компоненты; каждый в своей папке с TSX и CSS
   src/hooks/        хуки состояния
   src/services/     клиентские API-запросы
   src/styles/       общие стили
   src/types/        типы frontend
-  src/utils/        календарные и профильные утилиты
+  src/utils/        вспомогательные функции
 backend/
-  src/config/       конфигурации контента и источников
-  src/db/           аддитивные схемы SQLite
-  src/middleware/   API rate limit
+  src/config/       конфигурации источников и контента
+  src/db/           создание и обновление схем SQLite
+  src/middleware/   middleware, включая ограничение частоты API
   src/routes/       HTTP API
   src/services/     бизнес-логика и интеграции
   src/types/        типы backend
   src/utils/        валидация и вспомогательные функции
-  test/             backend unit- и API-тесты
+  test/             unit- и интеграционные тесты
 ```
