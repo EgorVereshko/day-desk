@@ -65,4 +65,49 @@ describe("news feedback persistence", () => {
     expect(database.prepare("SELECT COUNT(*) AS count FROM news_feedback").get())
       .toEqual({ count: 0 });
   });
+
+  it("adds the new categories without losing existing feedback or its id sequence", () => {
+    database = new Database(":memory:");
+    database.exec(`
+      CREATE TABLE profile (id INTEGER PRIMARY KEY, interests TEXT NOT NULL);
+      INSERT INTO profile VALUES (1, '["Игры"]');
+      CREATE TABLE news_feedback (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        news_id TEXT NOT NULL UNIQUE,
+        feedback TEXT NOT NULL
+          CHECK (feedback IN ('interested', 'not_interested', 'neutral')),
+        category TEXT NOT NULL
+          CHECK (category IN ('general', 'technology', 'science', 'business', 'sports', 'culture', 'world')),
+        topics_json TEXT NOT NULL DEFAULT '[]',
+        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+      );
+      INSERT INTO news_feedback (id, news_id, feedback, category, topics_json)
+      VALUES (25, 'existing-news', 'interested', 'technology', '["Технологии"]');
+      UPDATE sqlite_sequence SET seq = 50 WHERE name = 'news_feedback';
+    `);
+
+    ensureNewsFeedbackSchema(database);
+    expect(database.prepare(`
+      SELECT id, news_id, feedback, category, topics_json
+      FROM news_feedback WHERE news_id = 'existing-news'
+    `).get()).toEqual({
+      id: 25,
+      news_id: "existing-news",
+      feedback: "interested",
+      category: "technology",
+      topics_json: '["Технологии"]',
+    });
+
+    const store = createNewsFeedbackService(database);
+    store.setFeedback({
+      newsId: "new-game-news",
+      feedback: "interested",
+      category: "games",
+      topics: ["Игры"],
+    });
+    expect(database.prepare(
+      "SELECT id, category FROM news_feedback WHERE news_id = 'new-game-news'",
+    ).get()).toEqual({ id: 51, category: "games" });
+  });
 });

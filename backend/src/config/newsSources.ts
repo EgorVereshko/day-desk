@@ -79,4 +79,40 @@ export const NEWS_SOURCES: NewsSourceConfig[] = [
     url: "https://www.gazeta.ru/export/rss/culture.xml",
     category: "culture",
   },
+  {
+    id: "stopgame-games",
+    name: "StopGame",
+    url: "https://rss.stopgame.ru/rss_all.xml",
+    category: "games",
+  },
+  {
+    id: "vademec-health",
+    name: "Vademecum",
+    url: "https://vademec.ru/news/rss/",
+    category: "health",
+  },
+  {
+    id: "garant-education",
+    name: "Гарант — Образование",
+    url: "https://edu.garant.ru/rss/",
+    category: "education",
+  },
+  {
+    id: "kinopoisk-cinema",
+    name: "КиноПоиск",
+    url: "https://www.kinopoisk.ru/news.rss",
+    category: "cinema",
+  },
+  {
+    id: "darkside-music",
+    name: "DARKSIDE.ru",
+    url: "http://www.darkside.ru/news/rss/",
+    category: "music",
+  },
+  {
+    id: "votpusk-travel",
+    name: "В ОТПУСК.РУ",
+    url: "https://www.votpusk.ru/news.xml",
+    category: "travel",
+  },
 ];

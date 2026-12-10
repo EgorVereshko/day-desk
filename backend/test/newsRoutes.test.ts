@@ -4,7 +4,7 @@ import type { Server } from "node:http";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ensureNewsFeedbackSchema } from "../src/db/newsFeedbackSchema";
 import { registerNewsRoutes } from "../src/routes/news";
-import type { NewsPayload } from "../src/types/news";
+import type { NewsCategory, NewsPayload } from "../src/types/news";
 import { createNewsId } from "../src/utils/newsIdentity";
 
 describe("personalized news API", () => {
@@ -22,7 +22,7 @@ describe("personalized news API", () => {
     database = undefined;
   });
 
-  async function createApi() {
+  async function createApi(category: NewsCategory = "technology") {
     database = new Database(":memory:");
     database.exec(`
       CREATE TABLE profile (id INTEGER PRIMARY KEY, interests TEXT NOT NULL);
@@ -42,7 +42,7 @@ describe("personalized news API", () => {
         source: "Источник",
         url,
         publishedAt: new Date().toISOString(),
-        category: "technology",
+        category,
         imageUrl: null,
       }],
       sources: [],
@@ -146,5 +146,33 @@ describe("personalized news API", () => {
       body: JSON.stringify({ feedback: "maybe" }),
     });
     expect(response.status).toBe(400);
+  });
+
+  it.each([
+    "games",
+    "health",
+    "education",
+    "cinema",
+    "music",
+    "travel",
+  ] as const)("returns and accepts the %s news category", async (category) => {
+    const { baseUrl, newsId, url } = await createApi(category);
+    const newsResponse = await fetch(`${baseUrl}/api/news`);
+    const newsPayload = await newsResponse.json();
+    expect(newsResponse.status).toBe(200);
+    expect(newsPayload.news[0].category).toBe(category);
+
+    const feedbackResponse = await fetch(`${baseUrl}/api/news/${newsId}/feedback`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        feedback: "interested",
+        category,
+        url,
+        title: "Новая технология для смартфона",
+        description: "Компания представила технологическую новинку.",
+      }),
+    });
+    expect(feedbackResponse.status).toBe(200);
   });
 });

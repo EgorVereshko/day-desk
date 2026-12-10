@@ -1,63 +1,92 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { getNews } from "./newsApi";
 
+const categories = [
+  "general",
+  "technology",
+  "science",
+  "business",
+  "sports",
+  "culture",
+  "world",
+  "games",
+  "health",
+  "education",
+  "cinema",
+  "music",
+  "travel",
+] as const;
+
+function createPayload(category: string, sourceUrl = "https://ria.ru/rss") {
+  return {
+    news: [
+      {
+        id: "story-1",
+        title: "Заголовок новости",
+        description: null,
+        source: "Источник",
+        url: "https://example.com/story",
+        publishedAt: null,
+        category,
+        imageUrl: null,
+        feedback: "neutral",
+        topics: ["Технологии"],
+        recommendationReasons: ["Новость свежая."],
+      },
+    ],
+    sources: [
+      {
+        id: "source-1",
+        name: "Источник",
+        url: sourceUrl,
+        category,
+        status: "available",
+        lastCheckedAt: null,
+        lastFetchedAt: null,
+        message: null,
+      },
+    ],
+    updatedAt: null,
+    checkedAt: null,
+    stale: false,
+    preferences: {
+      interests: ["Технологии"],
+      positiveFeedbackCount: 0,
+      negativeFeedbackCount: 0,
+    },
+  };
+}
+
+function mockNewsResponse(payload: unknown) {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn().mockResolvedValue(
+      new Response(JSON.stringify(payload), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      }),
+    ),
+  );
+}
+
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
 describe("news API response validation", () => {
-  it("accepts Russian general-news items and source statuses", async () => {
-    const payload = {
-      news: [
-        {
-          id: "story-1",
-          title: "Заголовок новости",
-          description: null,
-          source: "РИА Новости",
-          url: "https://ria.ru/story",
-          publishedAt: null,
-          category: "general",
-          imageUrl: null,
-          feedback: "neutral",
-          topics: ["Технологии"],
-          recommendationReasons: ["Новость свежая."],
-        },
-      ],
-      sources: [
-        {
-          id: "ria",
-          name: "РИА Новости",
-          url: "https://ria.ru/rss",
-          category: "general",
-          status: "available",
-          lastCheckedAt: null,
-          lastFetchedAt: null,
-          message: null,
-        },
-      ],
-      updatedAt: null,
-      checkedAt: null,
-      stale: false,
-      preferences: {
-        interests: ["Технологии"],
-        positiveFeedbackCount: 0,
-        negativeFeedbackCount: 0,
-      },
-    };
-    vi.stubGlobal(
-      "fetch",
-      vi.fn().mockResolvedValue(
-        new Response(JSON.stringify(payload), {
-          status: 200,
-          headers: { "Content-Type": "application/json" },
-        }),
-      ),
-    );
-
+  it.each(categories)("accepts the %s news category", async (category) => {
+    mockNewsResponse(createPayload(category));
     await expect(getNews(12)).resolves.toMatchObject({
-      news: [{ category: "general" }],
-      sources: [{ category: "general" }],
+      news: [{ category }],
+      sources: [{ category }],
       preferences: { interests: ["Технологии"] },
+    });
+  });
+
+  it("accepts HTTP RSS source URLs without allowing HTTP article images", async () => {
+    mockNewsResponse(createPayload("music", "http://www.darkside.ru/news/rss/"));
+    await expect(getNews(12)).resolves.toMatchObject({
+      sources: [{ url: "http://www.darkside.ru/news/rss/" }],
     });
   });
 });

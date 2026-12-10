@@ -63,15 +63,15 @@ export const NEWS_INTEREST_RULES: Record<InterestCategory, NewsInterestRule> = {
     keywords: ["искусств", "литератур", "театр", "выставк", "культур", "музе"],
   },
   "Игры": {
-    categories: [],
+    categories: ["games"],
     keywords: ["видеоигр", "киберспорт", "гейм", "playstation", "xbox", "steam", "игров"],
   },
   "Здоровье": {
-    categories: [],
+    categories: ["health"],
     keywords: ["здоров", "медицин", "врач", "болезн", "лечение", "пациент", "клиник"],
   },
   "Образование": {
-    categories: [],
+    categories: ["education"],
     keywords: ["образован", "обучен", "университет", "школ", "курс", "студент", "учеб"],
   },
   "Политика": {
@@ -79,15 +79,15 @@ export const NEWS_INTEREST_RULES: Record<InterestCategory, NewsInterestRule> = {
     keywords: ["политик", "выбор", "правительств", "парламент", "президент", "санкц"],
   },
   "Кино": {
-    categories: [],
+    categories: ["cinema"],
     keywords: ["фильм", "кино", "сериал", "режиссер", "премьера", "кинематограф"],
   },
   "Музыка": {
-    categories: [],
+    categories: ["music"],
     keywords: ["музык", "пев", "певиц", "концерт", "альбом", "исполнител", "групп"],
   },
   "Путешествия": {
-    categories: [],
+    categories: ["travel"],
     keywords: ["путешеств", "туризм", "турист", "отдых", "курорт", "направлен", "рейс"],
   },
 };

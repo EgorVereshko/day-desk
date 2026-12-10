@@ -18,6 +18,12 @@ const categoryLabels: Record<NewsItemData["category"], string> = {
   sports: "Спорт",
   culture: "Культура",
   world: "Международные новости",
+  games: "Игры",
+  health: "Здоровье",
+  education: "Образование",
+  cinema: "Кино",
+  music: "Музыка",
+  travel: "Путешествия",
 };
 
 function formatPublicationDate(value: string | null): string | null {

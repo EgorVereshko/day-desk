@@ -25,6 +25,19 @@ function article(
 }
 
 describe("news recommendation service", () => {
+  it.each([
+    { category: "games", interest: "Игры" },
+    { category: "health", interest: "Здоровье" },
+    { category: "education", interest: "Образование" },
+    { category: "cinema", interest: "Кино" },
+    { category: "music", interest: "Музыка" },
+    { category: "travel", interest: "Путешествия" },
+  ] as const)("maps $category sources to $interest", ({ category, interest }) => {
+    expect(classifyNewsTopics(
+      article(`source-${category}`, "Публикация из тематической ленты", category),
+    )).toContain(interest);
+  });
+
   it("matches interest categories and additional keyword topics", () => {
     expect(classifyNewsTopics(
       article("tech-game", "Новости о видеоиграх и смартфонах", "technology"),

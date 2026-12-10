@@ -18,6 +18,12 @@ const categories = new Set<string>([
   "sports",
   "culture",
   "world",
+  "games",
+  "health",
+  "education",
+  "cinema",
+  "music",
+  "travel",
 ]);
 const sourceStatuses = new Set<string>([
   "pending",
@@ -149,7 +155,7 @@ function parseSource(value: unknown): NewsSourceStatus {
     !isRecord(value) ||
     typeof value.id !== "string" ||
     typeof value.name !== "string" ||
-    !isValidExternalUrl(value.url, true) ||
+    !isValidExternalUrl(value.url, false) ||
     !isCategory(value.category) ||
     !isSourceStatus(value.status) ||
     !isNullableString(value.lastCheckedAt) ||

@@ -21,6 +21,12 @@ const newsCategories = [
   "sports",
   "culture",
   "world",
+  "games",
+  "health",
+  "education",
+  "cinema",
+  "music",
+  "travel",
 ] as const;
 const feedbackValues = ["interested", "not_interested", "neutral"] as const;
 

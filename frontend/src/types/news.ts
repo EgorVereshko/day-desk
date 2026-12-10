@@ -7,7 +7,13 @@ export type NewsCategory =
   | "business"
   | "sports"
   | "culture"
-  | "world";
+  | "world"
+  | "games"
+  | "health"
+  | "education"
+  | "cinema"
+  | "music"
+  | "travel";
 
 export type NewsSourceStatus = {
   id: string;
