@@ -1,27 +1,14 @@
 import {
   Compass,
   Dices,
-  MoonStar,
-  Sparkles,
   Star,
-  Sun,
 } from "lucide-react";
 import { Card } from "../Card/Card";
 import "./EntertainmentCard.css";
 
-type EntertainmentKind = "horoscope" | "intention" | "tarot" | "dice";
+type EntertainmentKind = "tarot" | "dice";
 
 const content = {
-  horoscope: {
-    label: "ГОРОСКОП",
-    title: "День для ясности",
-    description: "Весы · прислушайся к своему темпу.",
-  },
-  intention: {
-    label: "НАСТРОЙ ДНЯ",
-    title: "Выбираю не спешить",
-    description: "Моё внимание — тоже ресурс.",
-  },
   tarot: {
     label: "КАРТА ДНЯ",
     title: "Звезда",
@@ -35,11 +22,9 @@ const content = {
 } satisfies Record<EntertainmentKind, { label: string; title: string; description: string }>;
 
 const icons = {
-  horoscope: MoonStar,
-  intention: Sun,
   tarot: Star,
   dice: Dices,
-} satisfies Record<EntertainmentKind, typeof MoonStar>;
+} satisfies Record<EntertainmentKind, typeof Star>;
 
 export function EntertainmentCard({ kind }: { kind: EntertainmentKind }) {
   const Icon = icons[kind];
@@ -50,7 +35,6 @@ export function EntertainmentCard({ kind }: { kind: EntertainmentKind }) {
       <div className="entertainment-top">
         <span className="entertainment-icon"><Icon size={17} strokeWidth={1.7} /></span>
         <span className="entertainment-label">{item.label}</span>
-        {kind === "horoscope" && <Sparkles size={14} className="entertainment-sparkle" />}
         {kind === "tarot" && <Compass size={14} className="entertainment-sparkle" />}
       </div>
       {kind === "tarot" && (

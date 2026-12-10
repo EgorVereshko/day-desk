@@ -1,0 +1,111 @@
+.daily-affirmation-card {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: 16px 18px;
+  border-color: transparent;
+  background: linear-gradient(145deg, #f7efe4, #f3e8da);
+  color: #7f684e;
+  box-shadow: 0 5px 16px rgb(48 43 57 / 4%);
+}
+
+.daily-affirmation-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.daily-affirmation-icon {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgb(127 104 78 / 14%);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 38%);
+}
+
+.daily-affirmation-heading .section-kicker {
+  margin: 0 0 3px;
+  color: currentColor;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.daily-affirmation-heading h2 {
+  margin: 0;
+  color: #705b43;
+  font-family: Manrope, "Segoe UI", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -.25px;
+}
+
+.daily-affirmation-date {
+  margin-left: auto;
+  color: #917c63;
+  font-size: 8px;
+  text-align: right;
+}
+
+.daily-affirmation-quote {
+  display: flex;
+  gap: 8px;
+  margin: 16px 0 0;
+}
+
+.daily-affirmation-quote > span {
+  color: #c99f70;
+  font-family: Georgia, serif;
+  font-size: 31px;
+  line-height: .8;
+}
+
+.daily-affirmation-quote p {
+  max-width: 440px;
+  margin: 0;
+  color: #705b43;
+  font-family: Manrope, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.daily-affirmation-state,
+.daily-affirmation-error p {
+  margin: 15px 0 0;
+  color: #806b53;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.daily-affirmation-error button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 9px;
+  padding: 7px 10px;
+  border: 1px solid rgb(127 104 78 / 17%);
+  border-radius: 9px;
+  background: rgb(255 255 255 / 45%);
+  color: #705b43;
+  cursor: pointer;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.daily-affirmation-error button:hover {
+  background: rgb(255 255 255 / 72%);
+}
+
+@media (max-width: 560px) {
+  .daily-affirmation-card {
+    padding: 15px;
+  }
+
+  .daily-affirmation-quote p {
+    font-size: 11px;
+  }
+}

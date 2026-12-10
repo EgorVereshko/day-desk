@@ -1,0 +1,147 @@
+.horoscope-card {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: 17px 18px 15px;
+  border-color: transparent;
+  background: linear-gradient(145deg, #f1edf7, #e8e4f0);
+  color: #615a76;
+  box-shadow: 0 5px 16px rgb(48 43 57 / 4%);
+}
+
+.horoscope-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.horoscope-card-label {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.horoscope-card-icon {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgb(108 99 129 / 13%);
+  border-radius: 9px;
+  background: rgb(255 255 255 / 35%);
+}
+
+.horoscope-card-label .section-kicker {
+  margin: 0;
+  color: currentColor;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.horoscope-card-sparkle {
+  flex: 0 0 auto;
+  margin-left: auto;
+  opacity: .65;
+}
+
+.horoscope-date {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  color: #77718d;
+  font-size: 8px;
+}
+
+.horoscope-card > h2 {
+  margin: 14px 0 0;
+  color: #514b65;
+  font-family: Manrope, "Segoe UI", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -.3px;
+}
+
+.horoscope-sign {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 7px 0 0;
+  color: #6c6580;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.horoscope-sign > span:first-child {
+  font-size: 14px;
+}
+
+.horoscope-sign-separator {
+  color: #a7a1b4;
+}
+
+.horoscope-empty,
+.horoscope-error {
+  margin-top: 17px;
+}
+
+.horoscope-empty p,
+.horoscope-error p,
+.horoscope-state {
+  margin: 0;
+  color: #6f6a7c;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.horoscope-state {
+  margin-top: 18px;
+}
+
+.horoscope-empty button,
+.horoscope-error button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 7px 10px;
+  border: 1px solid rgb(108 99 129 / 16%);
+  border-radius: 9px;
+  background: rgb(255 255 255 / 45%);
+  color: #625a78;
+  cursor: pointer;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.horoscope-empty button:hover,
+.horoscope-error button:hover {
+  background: rgb(255 255 255 / 72%);
+}
+
+.horoscope-error .horoscope-edit-link {
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .horoscope-card {
+    padding: 15px;
+  }
+
+  .horoscope-card-heading {
+    align-items: flex-start;
+  }
+
+  .horoscope-date {
+    padding-top: 7px;
+  }
+}

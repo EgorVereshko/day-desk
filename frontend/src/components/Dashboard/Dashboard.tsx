@@ -1,7 +1,9 @@
 import "./Dashboard.css";
 import { CalendarCard } from "../CalendarCard/CalendarCard";
+import { DailyAffirmationCard } from "../DailyAffirmationCard/DailyAffirmationCard";
 import { EntertainmentCard } from "../EntertainmentCard/EntertainmentCard";
 import { HabitsCard } from "../HabitsCard/HabitsCard";
+import { HoroscopeCard } from "../HoroscopeCard/HoroscopeCard";
 import { NewsCard } from "../NewsCard/NewsCard";
 import { ProfileCard } from "../ProfileCard/ProfileCard";
 import type { Profile } from "../../types/profile";
@@ -51,8 +53,12 @@ export function Dashboard({
             <span className="sparkle-divider" aria-hidden="true">✳</span>
           </div>
           <div className="entertainment-grid">
-            <EntertainmentCard kind="horoscope" />
-            <EntertainmentCard kind="intention" />
+            <HoroscopeCard
+              profile={profile}
+              selectedDate={selectedDate}
+              onEditProfile={onEditProfile}
+            />
+            <DailyAffirmationCard selectedDate={selectedDate} />
             <EntertainmentCard kind="tarot" />
             <EntertainmentCard kind="dice" />
           </div>

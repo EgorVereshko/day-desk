@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import Database from "better-sqlite3";
 import express from "express";
 import { registerHabitRoutes } from "./routes/habits.js";
+import { registerDailyContentRoutes } from "./routes/dailyContent.js";
 import { registerNewsRoutes } from "./routes/news.js";
 import { ensureNewsFeedbackSchema } from "./db/newsFeedbackSchema.js";
 import type { Profile, ProfileRow } from "./types/profile.js";
@@ -116,6 +117,7 @@ app.put("/api/profile", (request, response) => {
 });
 
 registerHabitRoutes(app, database);
+registerDailyContentRoutes(app, database);
 registerNewsRoutes(app, database);
 
 app.listen(port, "127.0.0.1", () => {
