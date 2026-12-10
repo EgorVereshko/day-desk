@@ -1,0 +1,189 @@
+.habit-form-backdrop {
+  position: fixed;
+  z-index: 18;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: auto;
+  padding: 20px;
+  background: rgb(37 42 35 / 35%);
+  backdrop-filter: blur(7px);
+}
+
+.habit-form-dialog {
+  width: min(100%, 470px);
+  padding: 27px;
+  border: 1px solid rgb(255 255 255 / 75%);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 24px 80px rgb(34 42 32 / 20%);
+}
+
+.habit-form-heading {
+  display: grid;
+  grid-template-columns: 39px minmax(0, 1fr) 31px;
+  align-items: start;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.habit-form-mark {
+  display: grid;
+  width: 39px;
+  height: 39px;
+  place-items: center;
+  border-radius: 13px;
+  background: #eef4ed;
+  color: #66836a;
+}
+
+.habit-form-heading h2 {
+  margin: 6px 0 5px;
+  color: #30342e;
+  font-family: Manrope, "Segoe UI", sans-serif;
+  font-size: 20px;
+  letter-spacing: -.5px;
+}
+
+.habit-form-heading p:last-child {
+  margin: 0;
+  color: #858a80;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.habit-form-close {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border: 1px solid #eeefea;
+  border-radius: 10px;
+  background: #fff;
+  color: #858a80;
+  cursor: pointer;
+}
+
+.habit-form {
+  display: grid;
+  gap: 15px;
+}
+
+.habit-form-field {
+  display: grid;
+  gap: 7px;
+  color: #4a4e47;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.habit-form-field > span i {
+  color: #a0a49b;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.habit-form-field input,
+.habit-form-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #e6e9e1;
+  border-radius: 11px;
+  outline: none;
+  background: #fdfdfb;
+  color: #30342e;
+  font-size: 12px;
+  font-weight: 400;
+  resize: vertical;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.habit-form-field input {
+  height: 42px;
+}
+
+.habit-form-field input:focus,
+.habit-form-field textarea:focus {
+  border-color: #91a58a;
+  box-shadow: 0 0 0 3px rgb(145 165 138 / 14%);
+}
+
+.habit-form-field input[aria-invalid="true"] {
+  border-color: #cf8e76;
+}
+
+.habit-form-field input::placeholder,
+.habit-form-field textarea::placeholder {
+  color: #b4b8af;
+}
+
+.habit-form-field small {
+  color: #969b91;
+  font-size: 9px;
+  font-weight: 400;
+}
+
+.habit-form-error {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #f0dbd2;
+  border-radius: 10px;
+  background: #fcf4f0;
+  color: #a45e4c;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.habit-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  padding-top: 13px;
+  border-top: 1px solid #f0f1ed;
+}
+
+.habit-form-actions button {
+  min-height: 39px;
+  padding: 0 14px;
+  border-radius: 11px;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.habit-form-actions button:disabled,
+.habit-form-close:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+
+.habit-form-cancel {
+  border: 1px solid #e7e9e3;
+  background: #fff;
+  color: #6f746b;
+}
+
+.habit-form-submit {
+  border: 1px solid #68856b;
+  background: #6d8971;
+  color: #fff;
+}
+
+.habit-form-submit:hover:not(:disabled) {
+  background: #5f7c63;
+}
+
+@media (max-width: 560px) {
+  .habit-form-backdrop {
+    align-items: start;
+    padding: 12px;
+  }
+
+  .habit-form-dialog {
+    margin: auto 0;
+    padding: 21px 18px;
+    border-radius: 19px;
+  }
+}

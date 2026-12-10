@@ -5,18 +5,26 @@ import { HabitsCard } from "../HabitsCard/HabitsCard";
 import { NewsCard } from "../NewsCard/NewsCard";
 import { ProfileCard } from "../ProfileCard/ProfileCard";
 import type { Profile } from "../../types/profile";
+import { formatWelcomeDate } from "../../utils/calendar";
 
 type DashboardProps = {
   profile: Profile | null;
+  selectedDate: string;
+  onSelectedDateChange: (date: string) => void;
   onEditProfile: () => void;
 };
 
-export function Dashboard({ profile, onEditProfile }: DashboardProps) {
+export function Dashboard({
+  profile,
+  selectedDate,
+  onSelectedDateChange,
+  onEditProfile,
+}: DashboardProps) {
   return (
     <main className="dashboard" id="top">
       <section className="welcome-row" aria-labelledby="welcome-title">
         <div>
-          <p className="welcome-date">ЧЕТВЕРГ, 10 ДЕКАБРЯ</p>
+          <p className="welcome-date">{formatWelcomeDate(selectedDate)}</p>
           <h1 id="welcome-title">
             Добрый день, {profile?.name.trim().split(/\s+/)[0] ?? "друг"} <span>☀</span>
           </h1>
@@ -30,8 +38,8 @@ export function Dashboard({ profile, onEditProfile }: DashboardProps) {
 
       <div className="dashboard-grid">
         <ProfileCard profile={profile} onEdit={onEditProfile} />
-        <CalendarCard />
-        <HabitsCard />
+        <CalendarCard selectedDate={selectedDate} onSelectedDateChange={onSelectedDateChange} />
+        <HabitsCard selectedDate={selectedDate} />
 
         <NewsCard />
         <section className="entertainment-area" aria-labelledby="inspiration-title">

@@ -1,0 +1,124 @@
+.habit-history {
+  margin: 4px 0 8px 26px;
+  padding: 12px;
+  border: 1px solid #edf0e9;
+  border-radius: 12px;
+  background: #fafbf8;
+}
+
+.habit-history-periods {
+  display: flex;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.habit-history-periods button {
+  padding: 5px 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #8d9288;
+  cursor: pointer;
+  font-size: 8px;
+}
+
+.habit-history-periods button.is-active {
+  border-color: #dce6d8;
+  background: #eef4ed;
+  color: #5d795f;
+  font-weight: 600;
+}
+
+.habit-history-state,
+.habit-history-error {
+  margin: 0;
+  color: #92978d;
+  font-size: 9px;
+}
+
+.habit-history-error {
+  color: #a45e4c;
+}
+
+.habit-history-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.habit-history-stats > div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.habit-history-stats strong {
+  color: #536d54;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.habit-history-stats strong small {
+  color: #a0a59b;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.habit-history-stats span,
+.habit-history-dates,
+.habit-history-percent {
+  color: #969b91;
+  font-size: 8px;
+  line-height: 1.4;
+}
+
+.habit-history-progress {
+  height: 4px;
+  overflow: hidden;
+  margin-top: 12px;
+  border-radius: 4px;
+  background: #e9eee6;
+}
+
+.habit-history-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #91a58a;
+  transition: width 180ms ease;
+}
+
+.habit-history-percent {
+  margin: 5px 0 11px;
+  text-align: right;
+}
+
+.habit-history-dates {
+  display: grid;
+  gap: 5px;
+  padding-top: 9px;
+  border-top: 1px solid #e9ede5;
+}
+
+.habit-history-dates strong {
+  color: #6f756a;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.habit-history-dates ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.habit-history-dates li {
+  padding: 4px 6px;
+  border-radius: 7px;
+  background: #fff;
+  color: #798574;
+  font-size: 8px;
+}

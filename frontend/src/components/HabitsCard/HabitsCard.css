@@ -4,8 +4,22 @@
   padding: 22px 22px 17px;
 }
 
-.subtle-arrow {
-  color: #a5a99f;
+.habit-add-button {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  border: 1px solid #e8ede5;
+  border-radius: 9px;
+  background: #f8faf6;
+  color: #6d896f;
+  cursor: pointer;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.habit-add-button:hover {
+  background: #edf4eb;
+  transform: translateY(-1px);
 }
 
 .habit-summary {
@@ -34,68 +48,87 @@
 
 .habit-list {
   display: grid;
-  gap: 1px;
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.habit-item {
+.habit-selected-date {
   display: flex;
   align-items: center;
-  gap: 9px;
-  min-width: 0;
-  padding: 9px 0;
-  border-bottom: 1px solid #f1f2ed;
+  gap: 5px;
+  margin: 0 0 3px;
+  color: #8d9288;
+  font-size: 9px;
+  text-transform: capitalize;
 }
 
-.habit-check {
-  display: grid;
+.habit-selected-date svg {
+  color: #87a081;
+}
+
+.habits-message {
+  margin: 8px 0;
+  padding: 8px 9px;
+  border-radius: 9px;
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.habits-message.is-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid #f0dbd2;
+  background: #fcf4f0;
+  color: #a45e4c;
+}
+
+.habits-message.is-error button {
   flex: 0 0 auto;
-  width: 17px;
-  height: 17px;
-  place-items: center;
-  border: 1px solid #dfe3da;
+  padding: 3px 6px;
+  border: 1px solid #ecd3c8;
   border-radius: 6px;
-  color: #fff;
+  background: #fff;
+  color: #a45e4c;
+  cursor: pointer;
+  font-size: 8px;
 }
 
-.habit-check.is-done {
-  border-color: #89a185;
-  background: #89a185;
+.habits-message.is-success {
+  border: 1px solid #dfe9dc;
+  background: #f5f8f2;
+  color: #607b61;
 }
 
-.habit-copy {
+.habits-empty {
   display: grid;
-  min-width: 0;
-  gap: 3px;
+  justify-items: start;
+  gap: 7px;
+  padding: 16px 0;
+  color: #92978d;
+  font-size: 9px;
+  line-height: 1.5;
 }
 
-.habit-copy strong {
-  overflow: hidden;
-  color: #4a4e47;
-  font-size: 10px;
+.habits-empty strong {
+  color: #586153;
+  font-size: 11px;
   font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
-.habit-copy small {
-  overflow: hidden;
-  color: #a0a39b;
-  font-size: 8px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.habit-state {
-  margin-left: auto;
-  color: #afb2aa;
-  font-size: 8px;
-}
-
-.habit-state.is-done {
-  color: #799275;
+.habits-empty button {
+  margin-top: 3px;
+  padding: 7px 10px;
+  border: 1px solid #dce6d8;
+  border-radius: 8px;
+  background: #f5f8f2;
+  color: #5d795f;
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 600;
 }
 
 .habit-footer {
@@ -122,14 +155,6 @@
 
   .habit-item {
     padding: 11px 0;
-  }
-
-  .habit-copy strong {
-    font-size: 11px;
-  }
-
-  .habit-copy small {
-    font-size: 9px;
   }
 
   .habit-footer {

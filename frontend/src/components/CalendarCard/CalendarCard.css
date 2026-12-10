@@ -2,25 +2,59 @@
   padding: 22px 25px 17px;
 }
 
-.calendar-heading h2 span {
-  margin-left: -3px;
-  color: #9a9d95;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0;
+.calendar-heading h2 {
+  text-transform: capitalize;
+}
+
+.calendar-controls,
+.month-arrows {
+  display: flex;
+  align-items: center;
+}
+
+.calendar-controls {
+  gap: 8px;
 }
 
 .month-arrows {
-  display: flex;
-  gap: 8px;
-  color: #a0a49b;
+  gap: 4px;
+}
+
+.month-arrows button,
+.today-button {
+  display: grid;
+  height: 28px;
+  place-items: center;
+  border: 1px solid #eeefea;
+  border-radius: 9px;
+  background: #fff;
+  color: #82887e;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.month-arrows button {
+  width: 28px;
+  padding: 0;
+}
+
+.month-arrows button:hover,
+.today-button:hover {
+  background: #f2f6ef;
+  color: #58765b;
+}
+
+.today-button {
+  padding: 0 8px;
+  font-size: 8px;
+  font-weight: 600;
 }
 
 .calendar-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   justify-items: center;
-  row-gap: 2px;
+  row-gap: 3px;
   margin-top: 16px;
 }
 
@@ -40,13 +74,28 @@
   width: 29px;
   height: 27px;
   place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
   border-radius: 50%;
+  background: transparent;
   color: #656a62;
+  cursor: pointer;
   font-size: 10px;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.calendar-day:hover:not(.is-selected) {
+  background: #f2f5ef;
 }
 
 .calendar-day.is-muted {
   color: #c6c8c1;
+}
+
+.calendar-day.is-today:not(.is-selected) {
+  border-color: #9aaf93;
+  color: #58765b;
+  font-weight: 700;
 }
 
 .calendar-day.is-selected {
@@ -56,14 +105,11 @@
   box-shadow: 0 3px 8px rgb(83 119 83 / 20%);
 }
 
-.calendar-day.has-event:not(.is-selected)::after {
-  position: absolute;
-  bottom: 1px;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: #d49b76;
-  content: "";
+.calendar-day:focus-visible,
+.month-arrows button:focus-visible,
+.today-button:focus-visible {
+  outline: 2px solid #789477;
+  outline-offset: 2px;
 }
 
 .calendar-agenda {
@@ -88,51 +134,32 @@
 .agenda-title > div {
   gap: 6px;
   font-size: 9px;
+  min-width: 0;
 }
 
 .agenda-title strong {
+  flex: 0 0 auto;
   color: #41463f;
   font-size: 10px;
   font-weight: 600;
 }
 
+.agenda-title > div > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .agenda-indicator {
   width: 5px;
+  flex: 0 0 auto;
   height: 5px;
   border-radius: 50%;
+  background: #b5b9ae;
+}
+
+.agenda-indicator.is-today {
   background: #d49370;
-}
-
-.agenda-event {
-  min-height: 27px;
-  gap: 8px;
-  color: #63685f;
-  font-size: 9px;
-}
-
-.agenda-event time {
-  width: 34px;
-  color: #91958b;
-  font-size: 9px;
-}
-
-.event-line {
-  width: 2px;
-  height: 15px;
-  border-radius: 2px;
-}
-
-.event-lilac {
-  background: #b6a8ce;
-}
-
-.event-peach {
-  background: #dda985;
-}
-
-.event-clock {
-  margin-left: auto;
-  color: #b4b7af;
 }
 
 @media (max-width: 760px) {
@@ -182,6 +209,20 @@
 
   .calendar-agenda {
     margin-top: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .calendar-controls {
+    gap: 5px;
+  }
+
+  .today-button {
+    padding: 0 6px;
+  }
+
+  .month-arrows button {
+    width: 25px;
   }
 }
 

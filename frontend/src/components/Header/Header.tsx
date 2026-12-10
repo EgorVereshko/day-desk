@@ -1,12 +1,14 @@
 import { Bell, ChevronDown, Sparkles } from "lucide-react";
 import { getInitials } from "../../utils/profile";
+import { formatHeaderDate } from "../../utils/calendar";
 import "./Header.css";
 
 type HeaderProps = {
   profileName: string | null;
+  selectedDate: string;
 };
 
-export function Header({ profileName }: HeaderProps) {
+export function Header({ profileName, selectedDate }: HeaderProps) {
   const displayName = profileName?.trim() || "Гость";
   const initials = profileName ? getInitials(profileName) : "?";
 
@@ -30,7 +32,7 @@ export function Header({ profileName }: HeaderProps) {
         </nav>
 
         <div className="header-actions">
-          <span className="header-date">Чт, 10 декабря</span>
+          <span className="header-date">{formatHeaderDate(selectedDate)}</span>
           <span className="header-action-divider" />
           <span className="notification-mark" aria-label="Уведомления">
             <Bell size={18} strokeWidth={1.7} />

@@ -1,0 +1,108 @@
+.habit-item {
+  min-width: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid #f1f2ed;
+}
+
+.habit-item-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.habit-check {
+  display: grid;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #dfe3da;
+  border-radius: 6px;
+  background: #fff;
+  color: #fff;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.habit-check.is-done {
+  border-color: #89a185;
+  background: #89a185;
+}
+
+.habit-check:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+.habit-copy {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 3px;
+}
+
+.habit-copy strong {
+  overflow: hidden;
+  color: #4a4e47;
+  font-size: 10px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.habit-copy strong.is-completed {
+  color: #7d9277;
+}
+
+.habit-copy small {
+  overflow: hidden;
+  color: #a0a39b;
+  font-size: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.habit-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 2px;
+}
+
+.habit-actions button {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #a3a89d;
+  cursor: pointer;
+}
+
+.habit-actions button:hover:not(:disabled) {
+  background: #f0f4ed;
+  color: #627c63;
+}
+
+.habit-actions button:disabled {
+  cursor: wait;
+  opacity: .5;
+}
+
+@media (max-width: 560px) {
+  .habit-item {
+    padding: 11px 0;
+  }
+
+  .habit-copy strong {
+    font-size: 11px;
+  }
+
+  .habit-copy small {
+    font-size: 9px;
+  }
+}

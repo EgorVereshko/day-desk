@@ -4,9 +4,11 @@ import { Header } from "../Header/Header";
 import { ProfileForm } from "../ProfileForm/ProfileForm";
 import { useProfile } from "../../hooks/useProfile";
 import type { ProfileInput } from "../../types/profile";
+import { getDateKey } from "../../utils/calendar";
 import "./App.css";
 
 export function App() {
+  const [selectedDate, setSelectedDate] = useState(() => getDateKey(new Date()));
   const {
     profile,
     isLoading,
@@ -55,9 +57,11 @@ export function App() {
 
   return (
     <>
-      <Header profileName={profile?.name ?? null} />
+      <Header profileName={profile?.name ?? null} selectedDate={selectedDate} />
       <Dashboard
         profile={profile}
+        selectedDate={selectedDate}
+        onSelectedDateChange={setSelectedDate}
         onEditProfile={() => {
           clearSaveError();
           setIsEditing(true);

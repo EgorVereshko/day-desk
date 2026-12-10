@@ -3,6 +3,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import Database from "better-sqlite3";
 import express from "express";
+import { registerHabitRoutes } from "./routes/habits.js";
 import type { Profile, ProfileRow } from "./types/profile.js";
 import {
   parseStoredInterests,
@@ -16,6 +17,7 @@ const databasePath =
 mkdirSync(dirname(databasePath), { recursive: true });
 
 const database = new Database(databasePath);
+database.pragma("foreign_keys = ON");
 database.exec(`
   CREATE TABLE IF NOT EXISTS app_metadata (
     key TEXT PRIMARY KEY,
@@ -29,6 +31,28 @@ database.exec(`
     birth_date TEXT NOT NULL,
     interests TEXT NOT NULL
   )
+`);
+database.exec(`
+  CREATE TABLE IF NOT EXISTS habits (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    description TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  )
+`);
+database.exec(`
+  CREATE TABLE IF NOT EXISTS habit_completions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    habit_id INTEGER NOT NULL REFERENCES habits(id) ON DELETE CASCADE,
+    completion_date TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (habit_id, completion_date)
+  )
+`);
+database.exec(`
+  CREATE INDEX IF NOT EXISTS idx_habit_completions_date
+  ON habit_completions (completion_date)
 `);
 database.prepare("SELECT 1").get();
 
@@ -87,6 +111,8 @@ app.put("/api/profile", (request, response) => {
 
   response.json({ profile: toProfile(row) });
 });
+
+registerHabitRoutes(app, database);
 
 app.listen(port, "127.0.0.1", () => {
   console.log(`API listening on http://127.0.0.1:${port}`);
