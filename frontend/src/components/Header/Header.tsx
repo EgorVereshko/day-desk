@@ -1,7 +1,15 @@
 import { Bell, ChevronDown, Sparkles } from "lucide-react";
+import { getInitials } from "../../utils/profile";
 import "./Header.css";
 
-export function Header() {
+type HeaderProps = {
+  profileName: string | null;
+};
+
+export function Header({ profileName }: HeaderProps) {
+  const displayName = profileName?.trim() || "Гость";
+  const initials = profileName ? getInitials(profileName) : "?";
+
   return (
     <header className="site-header">
       <div className="header-inner">
@@ -28,9 +36,9 @@ export function Header() {
             <Bell size={18} strokeWidth={1.7} />
             <span />
           </span>
-          <div className="header-user" aria-label="Профиль Анны">
-            <span className="user-avatar">АС</span>
-            <span className="user-name">Алекс</span>
+          <div className="header-user" aria-label={`Профиль ${displayName}`}>
+            <span className="user-avatar">{initials}</span>
+            <span className="user-name">{displayName}</span>
             <ChevronDown size={14} />
           </div>
         </div>

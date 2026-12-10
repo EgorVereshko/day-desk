@@ -1,11 +1,3 @@
-export const profile = {
-  name: "Алекс Смит",
-  initials: "АС",
-  note: "Хороший день, чтобы не спешить",
-  streak: "12 дней",
-  focus: "4 из 6",
-};
-
 export const calendarDays = [
   { day: "30", muted: true },
   { day: "1" },

@@ -1,1 +1,114 @@
 
+.app-state {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 86% 4%, rgb(235 239 225 / 42%), transparent 25rem),
+    var(--canvas);
+}
+
+.app-state-card {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 400px);
+  padding: 35px 28px;
+  border: 1px solid #edeee8;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.app-state-card h1 {
+  margin: 15px 0 7px;
+  font-family: Manrope, "Segoe UI", sans-serif;
+  font-size: 19px;
+  letter-spacing: -.4px;
+}
+
+.app-state-card p {
+  margin: 0;
+  color: #858a80;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.app-state-symbol,
+.app-state-spinner {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 13px;
+  background: #eef4ed;
+  color: #6c876d;
+  font-weight: 700;
+}
+
+.app-state-symbol {
+  background: #f8eee8;
+  color: #b8795b;
+}
+
+.app-state-spinner {
+  border: 2px solid #e5ece2;
+  border-top-color: #6c876d;
+  border-radius: 50%;
+  animation: profile-loading-spin .8s linear infinite;
+}
+
+.app-retry-button {
+  margin-top: 18px;
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 11px;
+  background: #6d8971;
+  color: white;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.profile-save-notice {
+  position: fixed;
+  z-index: 20;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid #dfe9dc;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgb(34 42 32 / 10%);
+  color: #526f54;
+  font-size: 12px;
+}
+
+.profile-save-notice button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #8d978b;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+}
+
+@keyframes profile-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 560px) {
+  .profile-save-notice {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    justify-content: space-between;
+  }
+}

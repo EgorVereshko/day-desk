@@ -3,6 +3,11 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import Database from "better-sqlite3";
 import express from "express";
+import type { Profile, ProfileRow } from "./types/profile.js";
+import {
+  parseStoredInterests,
+  validateProfileInput,
+} from "./utils/profileValidation.js";
 
 const backendDirectory = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const databasePath =
@@ -17,13 +22,70 @@ database.exec(`
     value TEXT NOT NULL
   )
 `);
+database.exec(`
+  CREATE TABLE IF NOT EXISTS profile (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    name TEXT NOT NULL,
+    birth_date TEXT NOT NULL,
+    interests TEXT NOT NULL
+  )
+`);
 database.prepare("SELECT 1").get();
 
 const app = express();
 const port = Number(process.env.PORT ?? 3000);
+app.use(express.json({ limit: "10kb" }));
+
+const findProfile = database.prepare(
+  "SELECT id, name, birth_date, interests FROM profile WHERE id = 1",
+);
+const saveProfile = database.prepare(`
+  INSERT INTO profile (id, name, birth_date, interests)
+  VALUES (1, @name, @birthDate, @interests)
+  ON CONFLICT(id) DO UPDATE SET
+    name = excluded.name,
+    birth_date = excluded.birth_date,
+    interests = excluded.interests
+`);
+
+function toProfile(row: ProfileRow): Profile {
+  return {
+    id: row.id,
+    name: row.name,
+    birthDate: row.birth_date,
+    interests: parseStoredInterests(row.interests),
+  };
+}
 
 app.get("/api/health", (_request, response) => {
   response.json({ status: "ok" });
+});
+
+app.get("/api/profile", (_request, response) => {
+  const row = findProfile.get() as ProfileRow | undefined;
+  response.json({ profile: row ? toProfile(row) : null });
+});
+
+app.put("/api/profile", (request, response) => {
+  const validation = validateProfileInput(request.body as unknown);
+  if (!validation.success) {
+    response.status(400).json({ error: validation.error });
+    return;
+  }
+
+  saveProfile.run({
+    name: validation.profile.name,
+    birthDate: validation.profile.birthDate,
+    interests: JSON.stringify(validation.profile.interests),
+  });
+
+  const row = findProfile.get() as ProfileRow | undefined;
+  if (!row) {
+    response.status(500).json({ error: "Не удалось получить сохранённый профиль." });
+    return;
+  }
+
+  response.json({ profile: toProfile(row) });
 });
 
 app.listen(port, "127.0.0.1", () => {

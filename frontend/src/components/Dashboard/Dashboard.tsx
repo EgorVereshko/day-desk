@@ -4,14 +4,22 @@ import { EntertainmentCard } from "../EntertainmentCard/EntertainmentCard";
 import { HabitsCard } from "../HabitsCard/HabitsCard";
 import { NewsCard } from "../NewsCard/NewsCard";
 import { ProfileCard } from "../ProfileCard/ProfileCard";
+import type { Profile } from "../../types/profile";
 
-export function Dashboard() {
+type DashboardProps = {
+  profile: Profile | null;
+  onEditProfile: () => void;
+};
+
+export function Dashboard({ profile, onEditProfile }: DashboardProps) {
   return (
     <main className="dashboard" id="top">
       <section className="welcome-row" aria-labelledby="welcome-title">
         <div>
           <p className="welcome-date">ЧЕТВЕРГ, 10 ДЕКАБРЯ</p>
-          <h1 id="welcome-title">Добрый день, Алекс <span>☀</span></h1>
+          <h1 id="welcome-title">
+            Добрый день, {profile?.name.trim().split(/\s+/)[0] ?? "друг"} <span>☀</span>
+          </h1>
           <p className="welcome-note">Пусть сегодня найдётся время и для важного, и для себя.</p>
         </div>
         <div className="weather-note">
@@ -21,7 +29,7 @@ export function Dashboard() {
       </section>
 
       <div className="dashboard-grid">
-        <ProfileCard />
+        <ProfileCard profile={profile} onEdit={onEditProfile} />
         <CalendarCard />
         <HabitsCard />
 
