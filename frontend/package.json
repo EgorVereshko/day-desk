@@ -1,5 +1,5 @@
 {
-  "name": "@personal-calendar-news/client",
+  "name": "@personal-calendar-news/frontend",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -9,13 +9,14 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "lucide-react": "^1.89.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.7.0",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.7.0",
     "typescript": "^5.8.3",
     "vite": "^6.3.5"
   }

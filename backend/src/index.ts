@@ -4,9 +4,9 @@ import { fileURLToPath } from "node:url";
 import Database from "better-sqlite3";
 import express from "express";
 
-const serverDirectory = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const backendDirectory = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const databasePath =
-  process.env.DATABASE_PATH ?? resolve(serverDirectory, "data", "app.sqlite");
+  process.env.DATABASE_PATH ?? resolve(backendDirectory, "data", "app.sqlite");
 
 mkdirSync(dirname(databasePath), { recursive: true });
 
@@ -27,5 +27,5 @@ app.get("/api/health", (_request, response) => {
 });
 
 app.listen(port, "127.0.0.1", () => {
-  console.log(`API server listening on http://127.0.0.1:${port}`);
+  console.log(`API listening on http://127.0.0.1:${port}`);
 });

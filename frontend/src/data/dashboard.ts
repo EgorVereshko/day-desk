@@ -1,0 +1,76 @@
+export const profile = {
+  name: "Алекс Смит",
+  initials: "АС",
+  note: "Хороший день, чтобы не спешить",
+  streak: "12 дней",
+  focus: "4 из 6",
+};
+
+export const calendarDays = [
+  { day: "30", muted: true },
+  { day: "1" },
+  { day: "2" },
+  { day: "3", marked: true },
+  { day: "4" },
+  { day: "5" },
+  { day: "6" },
+  { day: "7" },
+  { day: "8" },
+  { day: "9" },
+  { day: "10", selected: true },
+  { day: "11" },
+  { day: "12" },
+  { day: "13" },
+  { day: "14", marked: true },
+  { day: "15" },
+  { day: "16" },
+  { day: "17" },
+  { day: "18", marked: true },
+  { day: "19" },
+  { day: "20" },
+  { day: "21" },
+  { day: "22" },
+  { day: "23" },
+  { day: "24", marked: true },
+  { day: "25" },
+  { day: "26" },
+  { day: "27" },
+  { day: "28" },
+  { day: "29" },
+  { day: "30" },
+  { day: "31" },
+  { day: "1", muted: true },
+  { day: "2", muted: true },
+  { day: "3", muted: true },
+];
+
+export const habits = [
+  { title: "Утренняя прогулка", detail: "20 минут на свежем воздухе", done: true },
+  { title: "Стакан воды", detail: "Начать день с заботы о себе", done: true },
+  { title: "Чтение", detail: "Хотя бы 10 страниц", done: true },
+  { title: "Вечер без телефона", detail: "Освободить время для себя", done: false },
+];
+
+export const news = [
+  {
+    category: "Идеи для жизни",
+    title: "Искусство замечать маленькое",
+    summary: "Почему простые ежедневные ритуалы помогают вернуть ощущение опоры.",
+    time: "5 минут",
+    visual: "sunrise",
+  },
+  {
+    category: "Культура",
+    title: "Места, в которых хочется задержаться",
+    summary: "Небольшой маршрут по тихим книжным и кофейням города.",
+    time: "7 минут",
+    visual: "books",
+  },
+  {
+    category: "Самочувствие",
+    title: "Пауза — тоже часть плана",
+    summary: "Как оставить в расписании немного воздуха и не чувствовать вину.",
+    time: "4 минуты",
+    visual: "pause",
+  },
+];

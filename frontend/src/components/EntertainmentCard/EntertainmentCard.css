@@ -1,0 +1,173 @@
+.entertainment-card {
+  position: relative;
+  display: flex;
+  min-height: 177px;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 15px 15px 14px;
+  border-color: transparent;
+  box-shadow: 0 5px 16px rgb(48 43 57 / 4%);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.entertainment-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgb(48 43 57 / 8%);
+}
+
+.entertainment-horoscope {
+  background: linear-gradient(145deg, #f1edf7, #e8e4f0);
+  color: #615a76;
+}
+
+.entertainment-intention {
+  background: linear-gradient(145deg, #f7efe4, #f3e8da);
+  color: #7f684e;
+}
+
+.entertainment-tarot {
+  background:
+    radial-gradient(ellipse at 88% 25%, rgb(173 145 196 / 30%), transparent 47%),
+    linear-gradient(145deg, #484257, #333542);
+  color: #f4edf1;
+}
+
+.entertainment-dice {
+  background: linear-gradient(145deg, #e9f0e9, #e2ebe4);
+  color: #58715d;
+}
+
+.entertainment-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.entertainment-icon {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-color: rgb(108 99 129 / 13%);
+  border-radius: 9px;
+  background: rgb(255 255 255 / 35%);
+}
+
+.entertainment-tarot .entertainment-icon {
+  border-color: rgb(255 255 255 / 14%);
+  background: rgb(255 255 255 / 8%);
+}
+
+.entertainment-label {
+  color: currentColor;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  opacity: .8;
+}
+
+.entertainment-sparkle {
+  margin-left: auto;
+  opacity: .65;
+}
+
+.entertainment-copy {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding-top: 21px;
+}
+
+.entertainment-copy h3 {
+  margin: 0 0 5px;
+  font-family: Manrope, "Segoe UI", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -.25px;
+  line-height: 1.35;
+}
+
+.entertainment-copy p {
+  max-width: 165px;
+  margin: 0;
+  color: currentColor;
+  font-size: 8px;
+  line-height: 1.55;
+  opacity: .75;
+}
+
+.tarot-mark {
+  position: absolute;
+  top: 39px;
+  right: 17px;
+  display: grid;
+  width: 55px;
+  height: 67px;
+  place-items: center;
+  border: 1px solid rgb(246 232 204 / 33%);
+  border-radius: 27px 27px 8px 8px;
+  background: linear-gradient(150deg, rgb(255 255 255 / 9%), rgb(255 255 255 / 1%));
+  box-shadow: inset 0 0 0 4px rgb(255 255 255 / 3%);
+  transform: rotate(8deg);
+}
+
+.tarot-star {
+  display: grid;
+  width: 37px;
+  height: 37px;
+  place-items: center;
+  border: 1px solid rgb(246 232 204 / 36%);
+  border-radius: 50%;
+  color: #e9d4a9;
+}
+
+.tarot-orbit {
+  position: absolute;
+  top: 12px;
+  left: 9px;
+  width: 36px;
+  height: 43px;
+  border: 1px solid rgb(246 232 204 / 20%);
+  border-radius: 50%;
+  transform: rotate(-32deg);
+}
+
+.dice-mark {
+  position: absolute;
+  top: 45px;
+  right: 18px;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid rgb(94 125 99 / 14%);
+  border-radius: 15px;
+  background: rgb(255 255 255 / 35%);
+  color: #76917a;
+  transform: rotate(8deg);
+}
+
+@media (max-width: 1120px) {
+
+  .entertainment-card {
+    min-height: 165px;
+  }
+}
+
+@media (max-width: 560px) {
+
+  .entertainment-card {
+    min-height: 158px;
+    padding: 14px;
+  }
+}
+
+@media (max-width: 370px) {
+
+  .entertainment-card {
+    min-height: 145px;
+  }
+}

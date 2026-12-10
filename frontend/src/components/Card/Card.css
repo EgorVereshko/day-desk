@@ -1,0 +1,7 @@
+.card {
+  min-width: 0;
+  border: 1px solid #edeee8;
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+}

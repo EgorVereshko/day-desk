@@ -5,7 +5,7 @@ coverage/
 .env
 .env.*
 !.env.example
-server/data/
+backend/data/
 *.sqlite
 *.sqlite-*
 *.db

@@ -1,0 +1,331 @@
+.dashboard {
+  width: min(1360px, calc(100% - 72px));
+  margin: 0 auto;
+  padding: 43px 0 27px;
+}
+
+.welcome-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin: 0 0 26px;
+}
+
+.welcome-date {
+  margin: 0;
+  color: #9a9d94;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+
+.welcome-row h1 {
+  margin: 8px 0 5px;
+  font-family: Manrope, "Segoe UI", sans-serif;
+  font-size: clamp(25px, 3vw, 33px);
+  font-weight: 600;
+  letter-spacing: -1.15px;
+  line-height: 1.24;
+}
+
+.welcome-row h1 span {
+  color: #d3a66b;
+  font-size: .73em;
+  vertical-align: 3px;
+}
+
+.welcome-note {
+  margin: 0;
+  color: #858a81;
+  font-size: 12px;
+}
+
+.weather-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 2px 4px 0;
+  color: #767d71;
+}
+
+.weather-icon {
+  color: #c99a61;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.weather-note strong,
+.weather-note small {
+  display: block;
+}
+
+.weather-note strong {
+  color: #454a43;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.weather-note small {
+  margin-top: 2px;
+  color: #999d94;
+  font-size: 10px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 18px;
+}
+
+.profile-card,
+.calendar-card,
+.habits-card {
+  min-height: 374px;
+}
+
+.profile-card {
+  grid-column: span 3;
+}
+
+.calendar-card {
+  grid-column: span 5;
+}
+
+.habits-card {
+  grid-column: span 4;
+}
+
+.news-card {
+  grid-column: span 8;
+}
+
+.entertainment-area {
+  grid-column: span 4;
+  min-width: 0;
+}
+
+.entertainment-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 2px 3px 12px;
+}
+
+.entertainment-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  color: #30342e;
+  font-family: Manrope, "Segoe UI", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -.5px;
+}
+
+.sparkle-divider {
+  color: #c8a980;
+  font-size: 18px;
+}
+
+.entertainment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.page-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 27px 0 0;
+  color: #a0a49b;
+  font-size: 9px;
+  letter-spacing: .02em;
+}
+
+.footer-sparkle {
+  color: #c5a274;
+  font-size: 12px;
+}
+
+@media (max-width: 1120px) {
+  .dashboard {
+    width: min(100% - 48px, 1000px);
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .profile-card,
+  .calendar-card {
+    grid-column: span 3;
+    min-height: 365px;
+  }
+
+  .habits-card,
+  .news-card,
+  .entertainment-area {
+    grid-column: span 6;
+  }
+
+  .habits-card {
+    min-height: 330px;
+  }
+}
+
+@media (max-width: 760px) {
+  .dashboard {
+    width: calc(100% - 36px);
+  }
+
+  .dashboard {
+    padding-top: 31px;
+  }
+
+  .welcome-row {
+    margin-bottom: 21px;
+  }
+
+  .welcome-row h1 {
+    font-size: 27px;
+  }
+
+  .welcome-note {
+    max-width: 340px;
+    font-size: 11px;
+    line-height: 1.55;
+  }
+
+  .weather-note {
+    gap: 6px;
+  }
+
+  .weather-icon {
+    font-size: 23px;
+  }
+
+  .weather-note strong {
+    font-size: 13px;
+  }
+
+  .weather-note small {
+    font-size: 9px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .profile-card,
+  .calendar-card {
+    grid-column: span 3;
+    min-height: 350px;
+  }
+
+  .habits-card,
+  .news-card,
+  .entertainment-area {
+    grid-column: span 6;
+  }
+
+  .habits-card {
+    min-height: 0;
+  }
+
+  .profile-card,
+  .habits-card,
+  .news-card {
+    padding-right: 19px;
+    padding-left: 19px;
+  }
+}
+
+@media (max-width: 560px) {
+  .dashboard {
+    width: calc(100% - 32px);
+  }
+
+  .dashboard {
+    padding-top: 28px;
+  }
+
+  .welcome-row {
+    align-items: flex-start;
+  }
+
+  .welcome-row h1 {
+    font-size: 25px;
+  }
+
+  .welcome-date {
+    font-size: 8px;
+  }
+
+  .welcome-note {
+    max-width: 260px;
+  }
+
+  .weather-note {
+    margin-top: 25px;
+  }
+
+  .weather-note small {
+    display: none;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .profile-card,
+  .calendar-card,
+  .habits-card,
+  .news-card,
+  .entertainment-area {
+    grid-column: 1;
+  }
+
+  .profile-card,
+  .calendar-card,
+  .habits-card {
+    min-height: 0;
+  }
+
+  .entertainment-heading {
+    padding: 4px 2px 10px;
+  }
+
+  .entertainment-grid {
+    gap: 11px;
+  }
+
+  .page-footer {
+    padding-top: 21px;
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 370px) {
+  .dashboard {
+    width: calc(100% - 24px);
+  }
+
+  .welcome-row h1 {
+    font-size: 22px;
+  }
+
+  .welcome-note {
+    max-width: 225px;
+    font-size: 10px;
+  }
+
+  .entertainment-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
