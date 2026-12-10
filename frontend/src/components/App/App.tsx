@@ -57,7 +57,15 @@ export function App() {
 
   return (
     <>
-      <Header profileName={profile?.name ?? null} selectedDate={selectedDate} />
+      <Header
+        profileName={profile?.name ?? null}
+        selectedDate={selectedDate}
+        onEditProfile={() => {
+          clearSaveError();
+          setIsEditing(true);
+          setSaveNotice(null);
+        }}
+      />
       <Dashboard
         profile={profile}
         selectedDate={selectedDate}

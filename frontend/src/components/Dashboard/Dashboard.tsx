@@ -7,6 +7,7 @@ import { HoroscopeCard } from "../HoroscopeCard/HoroscopeCard";
 import { NewsCard } from "../NewsCard/NewsCard";
 import { ProfileCard } from "../ProfileCard/ProfileCard";
 import { TarotCard } from "../TarotCard/TarotCard";
+import { WeatherCard } from "../WeatherCard/WeatherCard";
 import type { Profile } from "../../types/profile";
 import { formatWelcomeDate } from "../../utils/calendar";
 
@@ -33,10 +34,7 @@ export function Dashboard({
           </h1>
           <p className="welcome-note">Пусть сегодня найдётся время и для важного, и для себя.</p>
         </div>
-        <div className="weather-note">
-          <span className="weather-icon">☼</span>
-          <span><strong>−2°</strong><small>Петербург</small></span>
-        </div>
+        <WeatherCard />
       </section>
 
       <div className="dashboard-grid">
@@ -67,7 +65,7 @@ export function Dashboard({
       </div>
 
       <footer className="page-footer">
-        <span>Свет — твоё пространство в своём ритме</span>
+        <span>DayDesk — твоё пространство в своём ритме</span>
         <span className="footer-sparkle">✳</span>
       </footer>
     </main>

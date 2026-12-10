@@ -1,0 +1,161 @@
+.weather-picker-backdrop {
+  position: fixed;
+  z-index: 1200;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(31 35 29 / 34%);
+  backdrop-filter: blur(5px);
+}
+
+.weather-picker-dialog {
+  width: min(100%, 440px);
+  max-height: min(620px, calc(100dvh - 40px));
+  overflow: auto;
+  padding: 26px;
+  border: 1px solid #e8e9e1;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgb(34 42 32 / 20%);
+  animation: weather-picker-appear 180ms ease-out;
+}
+
+.weather-picker-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.weather-picker-heading h2 {
+  margin: 7px 0 0;
+  color: #30342e;
+  font-family: Manrope, "Segoe UI", sans-serif;
+  font-size: 22px;
+  letter-spacing: -.6px;
+}
+
+.weather-picker-close {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #eceee8;
+  border-radius: 50%;
+  background: #fff;
+  color: #74796f;
+  cursor: pointer;
+}
+
+.weather-city-search {
+  display: flex;
+  height: 46px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 13px;
+  border: 1px solid #e5e8df;
+  border-radius: 12px;
+  color: #81877c;
+  background: #fafbf8;
+}
+
+.weather-city-search:focus-within {
+  border-color: #9bab98;
+  box-shadow: 0 0 0 3px rgb(109 137 113 / 10%);
+}
+
+.weather-city-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #333830;
+  font: inherit;
+  font-size: 13px;
+}
+
+.weather-city-results {
+  min-height: 78px;
+  margin-top: 12px;
+}
+
+.weather-city-results ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.weather-city-option {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 10px;
+  border: 0;
+  border-bottom: 1px solid #eff0ec;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.weather-city-option:hover:not(:disabled) {
+  border-radius: 9px;
+  background: #f5f7f1;
+}
+
+.weather-city-option:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.weather-city-name {
+  color: #3b4139;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.weather-city-location,
+.weather-picker-hint,
+.weather-picker-error {
+  color: #898e85;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.weather-picker-hint {
+  margin: 16px 0;
+}
+
+.weather-picker-error {
+  margin: 12px 0 0;
+  color: #a54f42;
+}
+
+@keyframes weather-picker-appear {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 520px) {
+  .weather-picker-dialog {
+    padding: 21px 18px;
+    border-radius: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weather-picker-dialog {
+    animation: none;
+  }
+}

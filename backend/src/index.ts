@@ -8,8 +8,11 @@ import { registerDailyContentRoutes } from "./routes/dailyContent.js";
 import { registerDiceRoutes } from "./routes/dice.js";
 import { registerNewsRoutes } from "./routes/news.js";
 import { registerTarotRoutes } from "./routes/tarot.js";
+import { registerWeatherRoutes } from "./routes/weather.js";
 import { ensureEntertainmentSchema } from "./db/entertainmentSchema.js";
+import { ensureWeatherSchema } from "./db/weatherSchema.js";
 import { createEntertainmentService } from "./services/entertainmentService.js";
+import { createWeatherService } from "./services/weatherService.js";
 import { ensureNewsFeedbackSchema } from "./db/newsFeedbackSchema.js";
 import type { Profile, ProfileRow } from "./types/profile.js";
 import {
@@ -63,6 +66,7 @@ database.exec(`
 `);
 ensureNewsFeedbackSchema(database);
 ensureEntertainmentSchema(database);
+ensureWeatherSchema(database);
 database.prepare("SELECT 1").get();
 
 const app = express();
@@ -126,6 +130,7 @@ registerDailyContentRoutes(app, database);
 const entertainmentService = createEntertainmentService(database);
 registerTarotRoutes(app, entertainmentService);
 registerDiceRoutes(app, entertainmentService);
+registerWeatherRoutes(app, database, createWeatherService());
 registerNewsRoutes(app, database);
 
 app.listen(port, "127.0.0.1", () => {
