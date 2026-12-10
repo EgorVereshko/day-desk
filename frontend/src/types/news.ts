@@ -1,3 +1,5 @@
+import type { InterestCategory } from "./profile";
+
 export type NewsCategory =
   | "general"
   | "technology"
@@ -27,6 +29,26 @@ export type NewsItem = {
   publishedAt: string | null;
   category: NewsCategory;
   imageUrl: string | null;
+  feedback: NewsFeedback;
+  topics: InterestCategory[];
+  recommendationReasons: string[];
+};
+
+export type NewsFeedback = "interested" | "not_interested" | "neutral";
+
+export type NewsPreferences = {
+  interests: InterestCategory[];
+  positiveFeedbackCount: number;
+  negativeFeedbackCount: number;
+};
+
+export type NewsFeedbackRecord = {
+  newsId: string;
+  feedback: Exclude<NewsFeedback, "neutral">;
+  category: NewsCategory;
+  topics: InterestCategory[];
+  createdAt: string;
+  updatedAt: string;
 };
 
 export type NewsPayload = {
@@ -35,4 +57,5 @@ export type NewsPayload = {
   updatedAt: string | null;
   checkedAt: string | null;
   stale: boolean;
+  preferences: NewsPreferences;
 };

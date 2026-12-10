@@ -79,6 +79,13 @@
   color: #a45e4c;
 }
 
+.news-message.is-success {
+  justify-content: flex-start;
+  border-color: #e0eadc;
+  background: #f5f9f2;
+  color: #5b7757;
+}
+
 .news-message button {
   flex: 0 0 auto;
   padding: 5px 8px;

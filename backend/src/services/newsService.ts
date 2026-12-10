@@ -1,6 +1,6 @@
-import { createHash } from "node:crypto";
 import Parser from "rss-parser";
 import { NEWS_SOURCES } from "../config/newsSources.js";
+import { createNewsId, normalizeNewsUrl } from "../utils/newsIdentity.js";
 import { isRussianText } from "../utils/newsLanguage.js";
 import type {
   NewsItem,
@@ -104,38 +104,6 @@ function cleanText(value: unknown, limit: number): string | null {
     : text;
 }
 
-function normalizeUrl(value: unknown, baseUrl: string, image = false): string | null {
-  if (typeof value !== "string" || value.trim().length === 0 || value.length > 2048) {
-    return null;
-  }
-
-  try {
-    const url = new URL(value.trim(), baseUrl);
-    if (
-      (url.protocol !== "https:" && (image || url.protocol !== "http:")) ||
-      url.username.length > 0 ||
-      url.password.length > 0
-    ) {
-      return null;
-    }
-
-    url.hash = "";
-    if (!image) {
-      for (const key of [...url.searchParams.keys()]) {
-        if (/^utm_/i.test(key) || key === "at_medium" || key === "at_campaign") {
-          url.searchParams.delete(key);
-        }
-      }
-    } else if (/(?:pixel|tracking|spacer)/i.test(url.pathname)) {
-      return null;
-    }
-
-    return url.toString();
-  } catch {
-    return null;
-  }
-}
-
 function getMediaUrl(value: unknown): string | null {
   if (Array.isArray(value)) {
     for (const entry of value) {
@@ -199,7 +167,7 @@ function normalizeNewsItem(
   }
 
   const title = cleanText(value.title, 220);
-  const url = normalizeUrl(value.link, source.url);
+  const url = normalizeNewsUrl(value.link, source.url);
   if (!title || !url || !isRussianText(title)) {
     return null;
   }
@@ -218,10 +186,10 @@ function normalizeNewsItem(
     getMediaUrl(value["media:content"]) ??
     getContentImage(value["content:encoded"]) ??
     getContentImage(value.content);
-  const imageUrl = normalizeUrl(rawImage, source.url, true);
+  const imageUrl = normalizeNewsUrl(rawImage, source.url, true);
 
   return {
-    id: createHash("sha256").update(url).digest("hex"),
+    id: createNewsId(url),
     title,
     description,
     source: source.name,

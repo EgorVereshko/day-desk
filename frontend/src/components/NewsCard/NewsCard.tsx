@@ -1,8 +1,14 @@
 import { AlertCircle, LoaderCircle, Newspaper, RefreshCw } from "lucide-react";
 import { useNews } from "../../hooks/useNews";
+import type { InterestCategory } from "../../types/profile";
 import { Card } from "../Card/Card";
 import { NewsItem } from "../NewsItem/NewsItem";
+import { PersonalizationPanel } from "../PersonalizationPanel/PersonalizationPanel";
 import "./NewsCard.css";
+
+type NewsCardProps = {
+  interests: readonly InterestCategory[];
+};
 
 function formatUpdatedAt(value: string | null): string | null {
   if (!value) {
@@ -20,18 +26,24 @@ function formatUpdatedAt(value: string | null): string | null {
   }).format(date);
 }
 
-export function NewsCard() {
+export function NewsCard({ interests }: NewsCardProps) {
   const {
     payload,
+    preferences,
     isLoading,
     isLoadingMore,
     isRefreshing,
+    isResetting,
+    pendingFeedbackIds,
     error,
+    notice,
     canLoadMore,
     retry,
     refresh,
     loadMore,
-  } = useNews();
+    submitFeedback,
+    reset,
+  } = useNews(interests);
   const news = payload?.news ?? [];
   const [featured, ...stories] = news;
   const sources = payload?.sources ?? [];
@@ -78,6 +90,12 @@ export function NewsCard() {
         </div>
       </div>
 
+      <PersonalizationPanel
+        preferences={preferences}
+        isResetting={isResetting}
+        onReset={() => void reset()}
+      />
+
       {error && (
         <div className="news-message is-error" role="alert">
           <span><AlertCircle size={14} aria-hidden="true" /> {error}</span>
@@ -86,6 +104,7 @@ export function NewsCard() {
           </button>
         </div>
       )}
+      {notice && <p className="news-message is-success" role="status">{notice}</p>}
       {sourceMessage && (
         <p
           className={`news-message ${availableSources === 0 ? "is-error" : "is-warning"}`}
@@ -103,10 +122,22 @@ export function NewsCard() {
         </div>
       ) : featured ? (
         <>
-          <NewsItem item={featured} featured />
+          <NewsItem
+            item={featured}
+            featured
+            isFeedbackPending={pendingFeedbackIds.has(featured.id)}
+            onFeedback={(item, feedback) => void submitFeedback(item, feedback)}
+          />
           {stories.length > 0 && (
             <div className="news-list">
-              {stories.map((story) => <NewsItem key={story.id} item={story} />)}
+              {stories.map((story) => (
+                <NewsItem
+                  key={story.id}
+                  item={story}
+                  isFeedbackPending={pendingFeedbackIds.has(story.id)}
+                  onFeedback={(item, feedback) => void submitFeedback(item, feedback)}
+                />
+              ))}
             </div>
           )}
           <div className="news-footer">

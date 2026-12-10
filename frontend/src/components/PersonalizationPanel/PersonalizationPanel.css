@@ -1,0 +1,99 @@
+.personalization-panel {
+  margin: 0 0 13px;
+  border: 1px solid #eef0ea;
+  border-radius: 10px;
+  background: #fbfcf9;
+  color: #70776b;
+}
+
+.personalization-panel summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 10px;
+  color: #65775f;
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 600;
+  list-style: none;
+}
+
+.personalization-panel summary::-webkit-details-marker {
+  display: none;
+}
+
+.personalization-chevron {
+  margin-left: auto;
+  transition: transform 150ms ease;
+}
+
+.personalization-panel[open] .personalization-chevron {
+  transform: rotate(180deg);
+}
+
+.personalization-content {
+  display: grid;
+  gap: 10px;
+  padding: 0 10px 11px;
+  border-top: 1px solid #eef0ea;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.personalization-label {
+  display: inline-block;
+  margin-top: 9px;
+  color: #9a9e94;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.personalization-content p {
+  margin: 3px 0 0;
+}
+
+.personalization-feedback-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 15px;
+}
+
+.personalization-feedback-counts span {
+  display: flex;
+  gap: 5px;
+}
+
+.personalization-feedback-counts strong {
+  color: #4f6850;
+  font-weight: 700;
+}
+
+.personalization-content .personalization-explanation {
+  color: #92978d;
+}
+
+.personalization-content button {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 1px solid #e8e9e3;
+  border-radius: 7px;
+  background: #fff;
+  color: #858a80;
+  cursor: pointer;
+  font: inherit;
+}
+
+.personalization-content button:disabled {
+  cursor: default;
+  opacity: .55;
+}
+
+.personalization-content button:focus-visible,
+.personalization-panel summary:focus-visible {
+  outline: 2px solid #789477;
+  outline-offset: 2px;
+}

@@ -18,6 +18,9 @@ describe("news API response validation", () => {
           publishedAt: null,
           category: "general",
           imageUrl: null,
+          feedback: "neutral",
+          topics: ["Технологии"],
+          recommendationReasons: ["Новость свежая."],
         },
       ],
       sources: [
@@ -35,6 +38,11 @@ describe("news API response validation", () => {
       updatedAt: null,
       checkedAt: null,
       stale: false,
+      preferences: {
+        interests: ["Технологии"],
+        positiveFeedbackCount: 0,
+        negativeFeedbackCount: 0,
+      },
     };
     vi.stubGlobal(
       "fetch",
@@ -49,6 +57,7 @@ describe("news API response validation", () => {
     await expect(getNews(12)).resolves.toMatchObject({
       news: [{ category: "general" }],
       sources: [{ category: "general" }],
+      preferences: { interests: ["Технологии"] },
     });
   });
 });

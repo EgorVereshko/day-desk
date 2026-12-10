@@ -5,6 +5,7 @@ import Database from "better-sqlite3";
 import express from "express";
 import { registerHabitRoutes } from "./routes/habits.js";
 import { registerNewsRoutes } from "./routes/news.js";
+import { ensureNewsFeedbackSchema } from "./db/newsFeedbackSchema.js";
 import type { Profile, ProfileRow } from "./types/profile.js";
 import {
   parseStoredInterests,
@@ -55,6 +56,7 @@ database.exec(`
   CREATE INDEX IF NOT EXISTS idx_habit_completions_date
   ON habit_completions (completion_date)
 `);
+ensureNewsFeedbackSchema(database);
 database.prepare("SELECT 1").get();
 
 const app = express();
@@ -114,7 +116,7 @@ app.put("/api/profile", (request, response) => {
 });
 
 registerHabitRoutes(app, database);
-registerNewsRoutes(app);
+registerNewsRoutes(app, database);
 
 app.listen(port, "127.0.0.1", () => {
   console.log(`API listening on http://127.0.0.1:${port}`);

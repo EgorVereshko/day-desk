@@ -1,11 +1,13 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ThumbsDown, ThumbsUp } from "lucide-react";
 import { useState } from "react";
-import type { NewsItem as NewsItemData } from "../../types/news";
+import type { NewsFeedback, NewsItem as NewsItemData } from "../../types/news";
 import "./NewsItem.css";
 
 type NewsItemProps = {
   item: NewsItemData;
   featured?: boolean;
+  isFeedbackPending: boolean;
+  onFeedback: (item: NewsItemData, feedback: NewsFeedback) => void;
 };
 
 const categoryLabels: Record<NewsItemData["category"], string> = {
@@ -33,7 +35,12 @@ function formatPublicationDate(value: string | null): string | null {
   }).format(date);
 }
 
-export function NewsItem({ item, featured = false }: NewsItemProps) {
+export function NewsItem({
+  item,
+  featured = false,
+  isFeedbackPending,
+  onFeedback,
+}: NewsItemProps) {
   const [imageUnavailable, setImageUnavailable] = useState(false);
   const publicationDate = formatPublicationDate(item.publishedAt);
   const showImage = Boolean(item.imageUrl && !imageUnavailable);
@@ -75,6 +82,42 @@ export function NewsItem({ item, featured = false }: NewsItemProps) {
           </a>
         </h3>
         {item.description && <p className="news-item-description">{item.description}</p>}
+        {item.recommendationReasons.length > 0 && (
+          <div className="news-recommendation-reasons">
+            <strong>Почему рекомендовано?</strong>
+            <ul>
+              {item.recommendationReasons.map((reason) => <li key={reason}>{reason}</li>)}
+            </ul>
+          </div>
+        )}
+        <div className="news-feedback-actions" aria-label="Оценка публикации">
+          <button
+            type="button"
+            className={item.feedback === "interested" ? "is-selected" : ""}
+            aria-pressed={item.feedback === "interested"}
+            disabled={isFeedbackPending}
+            onClick={() => onFeedback(
+              item,
+              item.feedback === "interested" ? "neutral" : "interested",
+            )}
+          >
+            <ThumbsUp size={12} aria-hidden="true" />
+            Интересно
+          </button>
+          <button
+            type="button"
+            className={item.feedback === "not_interested" ? "is-selected is-negative" : ""}
+            aria-pressed={item.feedback === "not_interested"}
+            disabled={isFeedbackPending}
+            onClick={() => onFeedback(
+              item,
+              item.feedback === "not_interested" ? "neutral" : "not_interested",
+            )}
+          >
+            <ThumbsDown size={12} aria-hidden="true" />
+            Не интересно
+          </button>
+        </div>
         <a
           className="news-item-link"
           href={item.url}

@@ -41,7 +41,7 @@ export function Dashboard({
         <CalendarCard selectedDate={selectedDate} onSelectedDateChange={onSelectedDateChange} />
         <HabitsCard selectedDate={selectedDate} />
 
-        <NewsCard />
+        <NewsCard interests={profile?.interests ?? []} />
         <section className="entertainment-area" aria-labelledby="inspiration-title">
           <div className="entertainment-heading">
             <div>
