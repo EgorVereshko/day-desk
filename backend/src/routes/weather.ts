@@ -10,6 +10,16 @@ import {
 
 type SqliteDatabase = InstanceType<typeof Database>;
 
+function isValidTimeZone(value: string | null): boolean {
+  if (value === null) return true;
+  try {
+    new Intl.DateTimeFormat("ru-RU", { timeZone: value });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 const citySchema = z.object({
   id: z.number().int().positive(),
   name: z.string().trim().min(1).max(100),
@@ -18,7 +28,7 @@ const citySchema = z.object({
   countryCode: z.string().trim().max(3).nullable(),
   latitude: z.number().finite().min(-90).max(90),
   longitude: z.number().finite().min(-180).max(180),
-  timezone: z.string().trim().max(100).nullable(),
+  timezone: z.string().trim().max(100).nullable().refine(isValidTimeZone),
 }).strict();
 
 function toWeatherCity(row: WeatherSettingsRow): WeatherCity {

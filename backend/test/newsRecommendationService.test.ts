@@ -46,6 +46,23 @@ describe("news recommendation service", () => {
     })[0].recommendationReasons).not.toContain("Совпадает с интересом «Технологии».");
   });
 
+  it("does not treat general surveys and industry experiments as science", () => {
+    expect(classifyNewsTopics(article(
+      "sports-experiment",
+      "Лига проведет эксперимент с новым временем взвешивания",
+      "sports",
+    ))).toEqual(["Спорт"]);
+    expect(classifyNewsTopics({
+      ...article("business-survey", "Меняются потребности покупателей", "technology"),
+      description: "По данным исследования ORO, большинство пользователей меняют привычки.",
+    })).toEqual(["Технологии"]);
+    expect(classifyNewsTopics(article(
+      "science-discovery",
+      "Учёные обнаружили новый вид в глубине океана",
+      "general",
+    ))).toContain("Наука");
+  });
+
   it("ranks matching interests and reports only actual ranking reasons", () => {
     const now = Date.parse("2026-12-10T12:00:00.000Z");
     const result = rankNews({

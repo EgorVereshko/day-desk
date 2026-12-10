@@ -1,7 +1,8 @@
 import { Search, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { WeatherCity } from "../../types/weather";
 import { searchWeatherCities } from "../../services/weatherApi";
+import { handleDialogKeyDown } from "../../utils/dialog";
 import "./WeatherCityPicker.css";
 
 type WeatherCityPickerProps = {
@@ -20,6 +21,7 @@ export function WeatherCityPicker({ onClose, onSelect }: WeatherCityPickerProps)
   const [searchError, setSearchError] = useState<string | null>(null);
   const [selectError, setSelectError] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
+  const dialogRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const normalizedQuery = query.trim();
@@ -55,16 +57,6 @@ export function WeatherCityPicker({ onClose, onSelect }: WeatherCityPickerProps)
     };
   }, [query]);
 
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !isSaving) {
-        onClose();
-      }
-    };
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [isSaving, onClose]);
-
   const handleSelect = async (city: WeatherCity) => {
     setIsSaving(true);
     setSelectError(null);
@@ -85,10 +77,12 @@ export function WeatherCityPicker({ onClose, onSelect }: WeatherCityPickerProps)
       }}
     >
       <section
+        ref={dialogRef}
         className="weather-picker-dialog"
         role="dialog"
         aria-modal="true"
         aria-labelledby="weather-picker-title"
+        onKeyDown={(event) => handleDialogKeyDown(event, dialogRef.current, onClose, !isSaving)}
       >
         <div className="weather-picker-heading">
           <div>

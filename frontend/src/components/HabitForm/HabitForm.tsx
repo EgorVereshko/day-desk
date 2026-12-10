@@ -1,6 +1,7 @@
 import { Leaf, X } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import type { Habit, HabitInput } from "../../types/habits";
+import { handleDialogKeyDown } from "../../utils/dialog";
 import "./HabitForm.css";
 
 type HabitFormProps = {
@@ -21,6 +22,7 @@ export function HabitForm({
   const [title, setTitle] = useState(habit?.title ?? "");
   const [description, setDescription] = useState(habit?.description ?? "");
   const [validationError, setValidationError] = useState<string | null>(null);
+  const dialogRef = useRef<HTMLElement>(null);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -44,10 +46,12 @@ export function HabitForm({
   return (
     <div className="habit-form-backdrop">
       <section
+        ref={dialogRef}
         className="habit-form-dialog"
         role="dialog"
         aria-modal="true"
         aria-labelledby="habit-form-title"
+        onKeyDown={(event) => handleDialogKeyDown(event, dialogRef.current, onClose, !isSaving)}
       >
         <div className="habit-form-heading">
           <div className="habit-form-mark"><Leaf size={18} /></div>

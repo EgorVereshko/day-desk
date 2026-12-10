@@ -22,4 +22,10 @@ export default tseslint.config(
       "react-hooks/rules-of-hooks": "error",
     },
   },
+  {
+    files: ["backend/src/**/*.ts", "backend/test/**/*.ts"],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
 );

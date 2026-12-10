@@ -1,5 +1,6 @@
 import Database from "better-sqlite3";
-import type { Express, Request, Response } from "express";
+import type { Express, Response } from "express";
+import { z } from "zod";
 import type {
   Habit,
   HabitCompletion,
@@ -15,6 +16,7 @@ import {
 } from "../utils/habitValidation.js";
 
 type SqliteDatabase = InstanceType<typeof Database>;
+const historyPeriodSchema = z.enum(["7", "30", "all"]);
 
 function toHabit(row: HabitRow): Habit {
   return {
@@ -245,11 +247,12 @@ function registerHabitRoutes(app: Express, database: SqliteDatabase): void {
     }
 
     const rawPeriod = request.query.period;
-    const period = rawPeriod === undefined ? "7" : rawPeriod;
-    if (period !== "7" && period !== "30" && period !== "all") {
+    const period = rawPeriod === undefined ? "7" : historyPeriodSchema.safeParse(rawPeriod);
+    if (typeof period !== "string" && !period.success) {
       response.status(400).json({ error: "Период должен быть 7, 30 или all." });
       return;
     }
+    const selectedPeriod = typeof period === "string" ? period : period.data;
 
     const habitId = Number(request.params.id);
     const habit = readHabit(database, habitId);
@@ -261,7 +264,7 @@ function registerHabitRoutes(app: Express, database: SqliteDatabase): void {
     const today = getTodayDateKey();
     const createdDate = getLocalDateKey(habit.created_at);
     const daysSinceCreation = Math.max(0, dateNumber(today) - dateNumber(createdDate) + 1);
-    const selectedPeriodDays = period === "all" ? null : Number(period);
+    const selectedPeriodDays = selectedPeriod === "all" ? null : Number(selectedPeriod);
     const periodStart = selectedPeriodDays === null
       ? createdDate
       : dateKeyFromNumber(dateNumber(today) - selectedPeriodDays + 1);
@@ -281,7 +284,7 @@ function registerHabitRoutes(app: Express, database: SqliteDatabase): void {
     ).length;
     const history: HabitHistory = {
       habitId,
-      period,
+      period: selectedPeriod,
       completedDays,
       completedInPeriod,
       daysSinceCreation,

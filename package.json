@@ -2,6 +2,9 @@
   "name": "daydesk",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=22.9"
+  },
   "workspaces": [
     "frontend",
     "backend"
@@ -9,8 +12,9 @@
   "scripts": {
     "dev": "concurrently -k -n backend,frontend \"npm run dev --workspace=backend\" \"npm run dev --workspace=frontend\"",
     "build": "npm run build --workspaces --if-present",
+    "start": "npm run start --workspace=backend",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "lint": "npm run lint --workspace=frontend",
+    "lint": "eslint frontend/src backend/src backend/test",
     "test": "npm run test --workspaces --if-present"
   },
   "devDependencies": {

@@ -13,29 +13,33 @@ const DEFAULT_LIMIT = 10;
 const MAX_LIMIT = 50;
 const MAX_OFFSET = 1_000_000;
 
+const limitSchema = z.string()
+  .regex(/^[1-9]\d*$/)
+  .refine((value) => Number.isSafeInteger(Number(value)));
+const offsetSchema = z.string()
+  .regex(/^(0|[1-9]\d*)$/)
+  .refine((value) => Number.isSafeInteger(Number(value)) && Number(value) <= MAX_OFFSET);
+
 export function parseHistoryPage(
   limitValue: unknown,
   offsetValue: unknown,
 ): HistoryPageRequest | null {
-  const limit = limitValue === undefined
-    ? DEFAULT_LIMIT
-    : typeof limitValue === "string" && /^[1-9]\d*$/.test(limitValue)
-      ? Math.min(Number(limitValue), MAX_LIMIT)
-      : null;
-  const offset = offsetValue === undefined
-    ? 0
-    : typeof offsetValue === "string" && /^(0|[1-9]\d*)$/.test(offsetValue)
-      ? Number(offsetValue)
-      : null;
-
-  if (
-    limit === null ||
-    offset === null ||
-    !Number.isSafeInteger(limit) ||
-    !Number.isSafeInteger(offset) ||
-    offset > MAX_OFFSET
-  ) {
+  const parsedLimit = limitValue === undefined
+    ? { success: true as const, data: DEFAULT_LIMIT }
+    : limitSchema.safeParse(limitValue);
+  const parsedOffset = offsetValue === undefined
+    ? { success: true as const, data: 0 }
+    : offsetSchema.safeParse(offsetValue);
+  if (!parsedLimit.success || !parsedOffset.success) {
     return null;
   }
-  return { limit, offset };
+  return {
+    limit: Math.min(
+      typeof parsedLimit.data === "string" ? Number(parsedLimit.data) : parsedLimit.data,
+      MAX_LIMIT,
+    ),
+    offset: typeof parsedOffset.data === "string"
+      ? Number(parsedOffset.data)
+      : parsedOffset.data,
+  };
 }

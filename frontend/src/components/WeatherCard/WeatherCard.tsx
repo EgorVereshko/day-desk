@@ -17,7 +17,7 @@ import {
   saveWeatherCity,
 } from "../../services/weatherApi";
 import type { WeatherCity, WeatherSnapshot } from "../../types/weather";
-import { formatCity, WeatherCityPicker } from "../WeatherCityPicker/WeatherCityPicker";
+import { WeatherCityPicker } from "../WeatherCityPicker/WeatherCityPicker";
 import "./WeatherCard.css";
 
 function describeWeather(code: number): string {
@@ -43,15 +43,6 @@ function WeatherIcon({ code, isDay }: { code: number; isDay: boolean }) {
   if (code >= 95) return <CloudLightning />;
   if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return <CloudRain />;
   return <Cloud />;
-}
-
-function formatUpdatedAt(value: string): string {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "";
-  return `Обновлено в ${new Intl.DateTimeFormat("ru-RU", {
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(date)}`;
 }
 
 export function WeatherCard() {
@@ -152,9 +143,9 @@ export function WeatherCard() {
         <span className="weather-card-condition">
           {describeWeather(weather.current.weatherCode)}
         </span>
-        <span className="weather-card-city">{city ? formatCity(city) : ""}</span>
       </div>
       <div className="weather-card-details">
+        {city && <span className="weather-card-city">{city.name}</span>}
         <span>Ощущается как {Math.round(weather.current.apparentTemperature)}°</span>
         <span>Ветер {Math.round(weather.current.windSpeed)} км/ч</span>
       </div>
@@ -162,9 +153,6 @@ export function WeatherCard() {
         <span className="weather-card-stale" role="status">
           Показан последний сохранённый прогноз
         </span>
-      )}
-      {weather.updatedAt && (
-        <span className="weather-card-updated">{formatUpdatedAt(weather.updatedAt)}</span>
       )}
     </div>
   ) : (
@@ -215,9 +203,6 @@ export function WeatherCard() {
           {weatherError}
           {weather && <span> · сохранённый прогноз остаётся доступен</span>}
         </p>
-      )}
-      {city && isRefreshing && (
-        <span className="weather-refresh-status" role="status">Обновляем…</span>
       )}
       {isPickerOpen && (
         <WeatherCityPicker

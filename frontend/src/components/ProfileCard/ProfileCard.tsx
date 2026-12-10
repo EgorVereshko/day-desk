@@ -23,7 +23,6 @@ export function ProfileCard({ profile, onEdit }: ProfileCardProps) {
     <Card className="profile-card" id="profile" aria-label="Профиль пользователя">
       <div className="card-overline">
         <span className="profile-label"><span className="status-dot" /> МОЁ ПРОСТРАНСТВО</span>
-        <MoreHorizontal size={19} aria-hidden="true" />
       </div>
 
       <div className="profile-person">
@@ -77,7 +76,6 @@ export function ProfileCard({ profile, onEdit }: ProfileCardProps) {
           <Pencil size={14} />
           {profile ? "Редактировать профиль" : "Заполнить профиль"}
         </button>
-        <ArrowUpRight size={17} className="profile-arrow" aria-hidden="true" />
       </div>
     </Card>
   );

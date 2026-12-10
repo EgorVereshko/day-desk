@@ -1,8 +1,11 @@
 import { mkdirSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { dirname, isAbsolute, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import Database from "better-sqlite3";
 import express from "express";
+import type { NextFunction, Request, Response } from "express";
+import { z } from "zod";
+import { createApiRateLimiter } from "./middleware/apiRateLimit.js";
 import { registerHabitRoutes } from "./routes/habits.js";
 import { registerDailyContentRoutes } from "./routes/dailyContent.js";
 import { registerDiceRoutes } from "./routes/dice.js";
@@ -21,13 +24,28 @@ import {
 } from "./utils/profileValidation.js";
 
 const backendDirectory = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const databasePath =
-  process.env.DATABASE_PATH ?? resolve(backendDirectory, "data", "app.sqlite");
+const runtimeConfigSchema = z.object({
+  port: z.coerce.number().int().min(1).max(65535).default(3000),
+  host: z.string().trim().min(1).default("127.0.0.1"),
+  databasePath: z.string().trim().min(1).optional(),
+});
+const runtimeConfig = runtimeConfigSchema.parse({
+  port: process.env.PORT,
+  host: process.env.HOST,
+  databasePath: process.env.DATABASE_PATH,
+});
+const databasePath = runtimeConfig.databasePath
+  ? isAbsolute(runtimeConfig.databasePath)
+    ? runtimeConfig.databasePath
+    : resolve(backendDirectory, runtimeConfig.databasePath)
+  : resolve(backendDirectory, "data", "app.sqlite");
 
 mkdirSync(dirname(databasePath), { recursive: true });
 
 const database = new Database(databasePath);
 database.pragma("foreign_keys = ON");
+database.pragma("journal_mode = WAL");
+database.pragma("busy_timeout = 5000");
 database.exec(`
   CREATE TABLE IF NOT EXISTS app_metadata (
     key TEXT PRIMARY KEY,
@@ -70,7 +88,32 @@ ensureWeatherSchema(database);
 database.prepare("SELECT 1").get();
 
 const app = express();
-const port = Number(process.env.PORT ?? 3000);
+app.disable("x-powered-by");
+app.use((_request, response, next) => {
+  response.set({
+    "Content-Security-Policy": [
+      "default-src 'self'",
+      "base-uri 'self'",
+      "object-src 'none'",
+      "frame-ancestors 'none'",
+      "form-action 'self'",
+      "img-src 'self' https:",
+      "style-src 'self' 'unsafe-inline'",
+      "script-src 'self'",
+      "connect-src 'self'",
+    ].join("; "),
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+  });
+  next();
+});
+app.use("/api", (_request, response, next) => {
+  response.set("Cache-Control", "no-store");
+  next();
+});
+app.use("/api", createApiRateLimiter());
 app.use(express.json({ limit: "10kb" }));
 
 const findProfile = database.prepare(
@@ -133,6 +176,54 @@ registerDiceRoutes(app, entertainmentService);
 registerWeatherRoutes(app, database, createWeatherService());
 registerNewsRoutes(app, database);
 
-app.listen(port, "127.0.0.1", () => {
-  console.log(`API listening on http://127.0.0.1:${port}`);
+app.use("/api", (_request, response) => {
+  response.status(404).json({ error: "Маршрут API не найден." });
+});
+
+const frontendDirectory = resolve(backendDirectory, "..", "frontend", "dist");
+app.use(express.static(frontendDirectory, {
+  index: false,
+  maxAge: "1y",
+  immutable: true,
+}));
+app.use((request, response, next) => {
+  if ((request.method !== "GET" && request.method !== "HEAD") || request.path.startsWith("/api")) {
+    next();
+    return;
+  }
+  response.set("Cache-Control", "no-cache");
+  response.sendFile(resolve(frontendDirectory, "index.html"), (error) => {
+    if (error) next(error);
+  });
+});
+app.use((
+  error: unknown,
+  _request: Request,
+  response: Response,
+  next: NextFunction,
+) => {
+  if (response.headersSent) {
+    next(error);
+    return;
+  }
+
+  const errorType =
+    typeof error === "object" && error !== null && "type" in error
+      ? error.type
+      : undefined;
+  const errorMessage = error instanceof Error ? error.message : "Unknown request error.";
+  console.error("Unhandled request error.", errorMessage);
+  if (errorType === "entity.too.large") {
+    response.status(413).json({ error: "Размер запроса слишком большой." });
+    return;
+  }
+  if (errorType === "entity.parse.failed") {
+    response.status(400).json({ error: "Некорректный формат запроса." });
+    return;
+  }
+  response.status(500).json({ error: "Внутренняя ошибка сервера." });
+});
+
+app.listen(runtimeConfig.port, runtimeConfig.host, () => {
+  console.log(`API listening on http://${runtimeConfig.host}:${runtimeConfig.port}`);
 });

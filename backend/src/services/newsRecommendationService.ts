@@ -135,7 +135,12 @@ export function rankNews({
     return rightDate - leftDate || left.id.localeCompare(right.id);
   });
 
-  return ranked.map(({ score: _score, ...item }) => item);
+  return ranked.map(({ score, ...item }) => {
+    if (!Number.isFinite(score)) {
+      throw new Error("News recommendation score is not finite.");
+    }
+    return item;
+  });
 }
 
 export function calculateFeedbackScore(

@@ -1,5 +1,5 @@
 import { CalendarDays, Check, Sparkles, X } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import {
   INTEREST_CATEGORIES,
   type InterestCategory,
@@ -15,6 +15,7 @@ import {
   isValidBirthDate,
 } from "../../utils/profile";
 import { validateProfileInput } from "../../utils/profileValidation";
+import { handleDialogKeyDown } from "../../utils/dialog";
 import "./ProfileForm.css";
 
 type ProfileFormProps = {
@@ -38,6 +39,7 @@ export function ProfileForm({
     profile?.interests ?? [],
   );
   const [errors, setErrors] = useState<ProfileFormErrors>({});
+  const dialogRef = useRef<HTMLElement>(null);
   const today = getTodayDateString();
   const validBirthDate = isValidBirthDate(birthDate);
   const age = validBirthDate ? calculateAge(birthDate) : null;
@@ -72,10 +74,12 @@ export function ProfileForm({
   return (
     <div className="profile-form-backdrop">
       <section
+        ref={dialogRef}
         className="profile-form-dialog"
         role="dialog"
         aria-modal="true"
         aria-labelledby="profile-form-title"
+        onKeyDown={(event) => handleDialogKeyDown(event, dialogRef.current, onClose, !isSaving)}
       >
         <div className="profile-form-heading">
           <div className="profile-form-mark"><Sparkles size={18} /></div>

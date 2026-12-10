@@ -26,6 +26,9 @@ const feedbackValues = ["interested", "not_interested", "neutral"] as const;
 
 const categorySchema = z.enum(newsCategories);
 const feedbackSchema = z.enum(feedbackValues);
+const newsLimitSchema = z.string()
+  .regex(/^[1-9]\d*$/)
+  .refine((value) => Number.isSafeInteger(Number(value)));
 const feedbackRequestSchema = z.object({
   feedback: feedbackSchema,
   category: categorySchema,
@@ -45,14 +48,11 @@ function parseLimit(value: unknown): number | null {
   if (value === undefined) {
     return DEFAULT_LIMIT;
   }
-  if (
-    typeof value !== "string" ||
-    !/^[1-9]\d*$/.test(value) ||
-    !Number.isSafeInteger(Number(value))
-  ) {
+  const parsed = newsLimitSchema.safeParse(value);
+  if (!parsed.success) {
     return null;
   }
-  return Math.min(Number(value), MAX_LIMIT);
+  return Math.min(Number(parsed.data), MAX_LIMIT);
 }
 
 function sendNewsError(response: Response, error: unknown): void {
